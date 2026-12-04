@@ -1,6 +1,6 @@
 KyuubiMask is designed to keep your notification content away from prying eyes. It replaces notification text as quickly as possible, making it much harder for others to read what you received—even if they're looking right at your screen. Notification content is never displayed or saved by this app.
 
-KyuubiMask is a privacy-first notification masking tool that protects your sensitive information during screen sharing, presentations, or when your screen is visible to others.
+KyuubiMask is a privacy-first notification masking tool that protects your sensitive information in everyday moments—on the train, at your desk, around family and friends—and whenever your screen is visible to others, such as during screen sharing or presentations.
 
 🔒 PRIVACY FIRST
 • No internet permission - works completely offline
@@ -24,11 +24,12 @@ KyuubiMask is a privacy-first notification masking tool that protects your sensi
 KyuubiMask works with any installed app — select additional targets via the "Add custom apps…" button in Settings. Slack, Discord, WhatsApp, and LINE are available as built-in presets.
 
 🎯 PERFECT FOR
+• Everyday privacy on trains, at work, and at home
+• Keeping messages safe from shoulder surfing
 • Screen sharing during video calls
 • Live presentations and demos
 • Recording tutorials or videos
 • Working in public spaces
-• Protecting your privacy
 
 💡 HOW IT WORKS
 When enabled, KyuubiMask replaces notification content from supported apps with generic text like "New notification", hiding sensitive information while still allowing you to see that you received a notification.

@@ -15,6 +15,7 @@
     <string name="label_enable_description">隱藏敏感的通知內容</string>
     <string name="btn_grant_permission">授予通知存取權限</string>
     <string name="btn_grant_post_notification">授予發送通知權限</string>
+    <string name="hint_restricted_settings">如果在系統設定中無法啟用，請先開啟本應用的應用資訊，點按右上角的選單（⋮），選擇「允許受限設定」。</string>
     <string name="label_apps_to_mask">遮罩應用程式</string>
     <string name="label_app_slack">Slack</string>
     <string name="label_app_discord">Discord</string>
@@ -46,6 +47,10 @@
     <!-- Masked notification -->
     <string name="masked_text">新通知</string>
 
+    <!-- Test notification -->
+    <string name="btn_test_notification">傳送測試通知</string>
+    <string name="toast_test_notification_posted">測試通知已傳送。下拉通知欄即可查看遮罩通知的顯示效果。</string>
+
     <!-- Foreground Service -->
     <string name="service_channel_name">九尾面具服務</string>
     <string name="service_channel_description">保持通知遮罩服務持續運行</string>
@@ -58,7 +63,7 @@
     <string name="privacy_notice">通知內容不會被儲存或傳輸。僅有服務狀態和振動等設定會儲存在本地裝置上。</string>
 
     <!-- Permissions -->
-    <string name="post_notification_permission_required">Android 13 及以上版本需要通知發送權限</string>
+    <string name="post_notification_permission_required">Android 13 及以上版本需要通知發送權限（未授權時遮罩通知將不會顯示）</string>
     <string name="post_notification_permission_granted">✅ 通知發送權限已授予</string>
 
     <!-- Debug -->
@@ -74,7 +79,7 @@
     <!-- Onboarding -->
     <string name="onboarding_skip">跳過</string>
     <string name="onboarding_next">下一步</string>
-    <string name="onboarding_start">開始使用</string>
+    <string name="onboarding_start">開啟設定</string>
     <string name="onboarding_page1_title">歡迎使用！</string>
     <string name="onboarding_page1_desc">歡迎使用九尾面具！隱藏通知內容，保護您的隱私安全。</string>
     <string name="onboarding_page2_title">如何運作？</string>
@@ -84,7 +89,7 @@
     <string name="onboarding_page4_title">想稍後查看？</string>
     <string name="onboarding_page4_desc">請使用 Android 的通知記錄（設定 → 通知 → 通知記錄）。</string>
     <string name="onboarding_page5_title">開始吧！</string>
-    <string name="onboarding_page5_desc">授予通知監聽權限即可開始使用！</string>
+    <string name="onboarding_page5_desc">最後一步！在下一個畫面的清單中找到「九尾面具」並將其開啟。出現確認對話框時，點擊「允許」即可完成。</string>
 
     <!-- Privacy Dialog (shown on first launch) -->
     <string name="privacy_dialog_title">歡迎使用九尾面具</string>
