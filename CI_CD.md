@@ -73,12 +73,13 @@ KyuubiMask には GitHub Actions による自動ビルドシステムが組み�
 
 **Phase 1 — リリースPR作成** (通常のPRマージ時):
 1. ✅ コードのチェックアウト
-2. 📝 `app/build.gradle.kts` から `versionName` と `versionCode` を抽出
-3. 🔢 同じタグまたは同名のリリースブランチが既に存在する場合、パッチバージョンと `versionCode` を自動インクリメント（`app/build.gradle.kts` も更新）
-4. 📝 CHANGELOG.md の `[Unreleased]` セクションをバージョン付きセクションに変換
-5. 📝 fastlane チェンジログを生成
-6. 🌿 `release/vX.Y.Z` ブランチを作成してpush
-7. 🔖 `release` ラベル付きのリリースPRを自動作成
+2. 📝 マージされたPRのタイトルと番号を CHANGELOG.md の `[Unreleased]` に1行追記し、`main` へ直接コミット（詳細は後述）
+3. 📝 `app/build.gradle.kts` から `versionName` と `versionCode` を抽出
+4. 🔢 次のバージョンを決定（PRの `bump:` ラベルで指定、無ければパッチ+1）。同じタグまたは同名のリリースブランチが既に存在する場合はさらに自動インクリメント（`app/build.gradle.kts` も更新）
+5. 📝 CHANGELOG.md の `[Unreleased]` セクションをバージョン付きセクションに変換
+6. 📝 fastlane チェンジログを生成
+7. 🌿 `release/vX.Y.Z` ブランチを作成してpush
+8. 🔖 `release` ラベル付きのリリースPRを自動作成
 
 **Phase 2 — タグ作成** (リリースPRマージ時):
 1. ✅ `main` をチェックアウト
@@ -86,9 +87,33 @@ KyuubiMask には GitHub Actions による自動ビルドシステムが組み�
 3. タグのpushにより、自動的に Release Build ワークフローが起動
 
 **メリット**:
-- `main` へ直接pushしないため、**ブランチ保護ルールのバイパスが不要**
+- CHANGELOG への追記以外の処理は `main` へ直接pushしないため、**ブランチ保護ルールのバイパスは原則不要**（追記コミットのみ bot が `main` へ直接pushします）
 - `versionName` を手動で更新する必要がない（自動インクリメント）
 - 手動でタグを作成する必要がない
+
+**バージョンバンプの指定（`bump:` ラベル）**:
+
+次のバージョンは、マージされるPRに付いたラベルで決まります。
+
+- `bump: major` ラベル: メジャーバージョン+1（例: `1.7.15` → `2.0.0`）
+- `bump: minor` ラベル: マイナーバージョン+1（例: `1.7.15` → `1.8.0`）
+- どちらのラベルも無い場合: パッチバージョン+1（例: `1.7.15` → `1.7.16`）
+
+両方のラベルが付いている場合は `bump: major` が優先されます。`versionCode` は常に+1です。
+
+> **初回のみ手動セットアップ**: `bump: major` / `bump: minor` ラベルはリポジトリに存在しない場合、初回だけ手動で作成してください（GitHub の Issues → Labels から、または `gh label create "bump: minor"` / `gh label create "bump: major"`）。ラベルが無い間は常にパッチ+1として動作するので、作成前でもフローは壊れません。
+
+**CHANGELOG の自動追記**:
+
+通常のPRがマージされると、そのPRのタイトルと番号が CHANGELOG.md の `[Unreleased]` セクションに1行追記され、`main` へ直接コミットされます。リリースPRがマージされずに滞留しても、エントリは `main` に残ります。
+
+追記先のセクションは次のルールで決まります。
+
+- `bump: major` / `bump: minor` ラベル付き: `Added`
+- タイトルが `Fix` で始まる: `Fixed`
+- それ以外: `Changed`
+
+なお、`[Unreleased]` に既に（手書きなどの）エントリがある場合、その内容が優先され、コミット履歴からの自動生成は行われません。
 
 **一回限りのセットアップ**:
 
@@ -171,7 +196,8 @@ PRを `main` ブランチにマージするだけで、自動的にリリース�
 4. リリースPRをマージ
 
 これだけで自動的に：
-- ✅ タグが既に存在する場合、`versionName` と `versionCode` がパッチインクリメントされる（例: `1.7.0` → `1.7.1`）
+- ✅ `versionName` と `versionCode` が自動でバンプされる（PRの `bump: minor` / `bump: major` ラベルでマイナー／メジャーを指定可能、無ければパッチ。例: `1.7.0` → `1.7.1`）
+- ✅ マージされたPRのタイトルと番号が CHANGELOG.md の `[Unreleased]` に自動追記される
 - ✅ CHANGELOG.md の `[Unreleased]` がバージョン付きセクションに変換される
 - ✅ バージョンタグ（例: `v1.7.1`）が作成される
 - ✅ Release APK が自動ビルドされる
