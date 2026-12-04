@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.15] - 2026-12-04
+
 ### Added
 - "Send a Test Notification" button on the Settings screen: posts a sample that looks exactly like a masked notification, so you can see in the shade what other people would see right after setup
 - The Settings screen now shows a dedicated button to grant the POST_NOTIFICATIONS permission (Android 13+) whenever it is missing, and the first-run flow now prompts for it after onboarding instead of only on the next app start
@@ -198,7 +200,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time debug log viewer
 - Complete offline operation
 
-[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.14...HEAD
+[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.15...HEAD
+[1.7.15]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.14...v1.7.15
 [1.7.14]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.13...v1.7.14
 [1.7.13]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.12...v1.7.13
 [1.7.12]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.11...v1.7.12
