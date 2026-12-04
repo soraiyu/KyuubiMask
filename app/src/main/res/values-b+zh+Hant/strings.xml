@@ -15,6 +15,7 @@
     <string name="label_enable_description">隱藏敏感的通知內容</string>
     <string name="btn_grant_permission">授予通知存取權限</string>
     <string name="btn_grant_post_notification">授予發送通知權限</string>
+    <string name="hint_restricted_settings">如果在系統設定中無法啟用，請先開啟本應用的應用資訊，點按右上角的選單（⋮），選擇「允許受限設定」。</string>
     <string name="label_apps_to_mask">遮罩應用程式</string>
     <string name="label_app_slack">Slack</string>
     <string name="label_app_discord">Discord</string>

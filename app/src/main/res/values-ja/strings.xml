@@ -15,6 +15,7 @@
     <string name="label_enable_description">通知の内容を非表示にします</string>
     <string name="btn_grant_permission">通知アクセスを許可する</string>
     <string name="btn_grant_post_notification">通知の送信権限を許可する</string>
+    <string name="hint_restricted_settings">システムの画面で有効にできない場合は、先にアプリ情報 → 右上のメニュー（⋮）→「制限付き設定を許可」を選んでください</string>
     <string name="label_apps_to_mask">マスク対象アプリ</string>
     <string name="label_app_slack">Slack</string>
     <string name="label_app_discord">Discord</string>
