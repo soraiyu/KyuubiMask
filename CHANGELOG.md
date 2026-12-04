@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Masked notifications no longer appear twice for a single message from apps that post group summary notifications (e.g. WhatsApp). Group summaries are no longer masked separately (#126)
+
 ## [1.7.13] - 2026-12-04
 
 ### Changed
