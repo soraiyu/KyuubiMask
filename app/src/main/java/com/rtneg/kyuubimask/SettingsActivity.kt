@@ -396,6 +396,10 @@ class SettingsActivity : AppCompatActivity() {
         // so a fully set-up screen carries no stale "grant" calls to action.
         binding.btnPermission.visibility =
             if (hasNotificationListenerPermission) View.GONE else View.VISIBLE
+        // While access is missing, also show how to get past Android 13+'s
+        // restricted-settings block that can stop sideloaded installs here.
+        binding.tvRestrictedSettingsHint.visibility =
+            if (hasNotificationListenerPermission) View.GONE else View.VISIBLE
         binding.btnPostNotificationPermission.visibility =
             if (hasNotificationListenerPermission && !hasPostNotificationPermission) {
                 View.VISIBLE

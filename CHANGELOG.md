@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - "Send a Test Notification" button on the Settings screen: posts a sample that looks exactly like a masked notification, so you can see in the shade what other people would see right after setup
 - The Settings screen now shows a dedicated button to grant the POST_NOTIFICATIONS permission (Android 13+) whenever it is missing, and the first-run flow now prompts for it after onboarding instead of only on the next app start
+- While notification access is not granted, the Settings screen now shows a hint explaining how to allow restricted settings — on Android 13+, apps installed from an APK may be blocked from enabling notification access until this is done
 
 ### Changed
 - The "Grant Notification Access" button is now hidden once notification access has been granted

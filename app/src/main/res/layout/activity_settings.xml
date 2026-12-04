@@ -48,6 +48,18 @@
             app:cornerRadius="8dp"
             android:layout_marginBottom="16dp" />
 
+        <!-- Restricted settings hint (shown only while notification access is missing;
+             sideloaded installs on Android 13+ may need it to enable access at all) -->
+        <TextView
+            android:id="@+id/tvRestrictedSettingsHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hint_restricted_settings"
+            android:textSize="12sp"
+            android:textColor="@color/text_secondary"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp" />
+
         <!-- Post Notification Permission Button (shown only when notification access is
              granted but POST_NOTIFICATIONS is still missing on Android 13+) -->
         <com.google.android.material.button.MaterialButton
