@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- "Send a Test Notification" button on the Settings screen: posts a sample that looks exactly like a masked notification, so you can see in the shade what other people would see right after setup
+- The Settings screen now shows a dedicated button to grant the POST_NOTIFICATIONS permission (Android 13+) whenever it is missing, and the first-run flow now prompts for it after onboarding instead of only on the next app start
+
+### Changed
+- The "Grant Notification Access" button is now hidden once notification access has been granted
+- The final onboarding page now explains the steps to take on the system settings screen (find KyuubiMask in the list and turn it on, then tap "Allow" on the confirmation dialog), and its button now reads "Open Settings"
+- Store descriptions (F-Droid, en-US / ja-JP) now lead with everyday shoulder-surfing protection — trains, desks, people nearby — with screen sharing and presentations as secondary uses, matching the README
+
 ## [1.7.14] - 2026-12-04
 
 ### Fixed

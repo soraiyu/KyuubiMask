@@ -32,7 +32,7 @@ KyuubiMask protects your privacy in everyday situations—on trains, at work, ar
 - ⚡ **Lightweight** - Minimal memory footprint and battery impact
 - 🔋 **Battery Efficient** - Optimized for continuous background operation
 - 🔲 **Quick Settings Tile** - Toggle masking on/off with one tap from the notification shade
-- 🎛️ **Home Screen Toggle** - Large Compose-based switch on the main screen for quick control
+- 🎛️ **In-App Toggle** - Switch in the Settings screen's status card for quick control
 - 📳 **Vibration Pattern Selection** - Choose from short, double, heart, or long vibration patterns for masked notifications
 
 ### Supported Apps
@@ -194,7 +194,7 @@ KyuubiMaskは、電車の中、職場、家族や友人の近く、カフェな�
 - ⚡ **軽量** - 最小限のメモリフットプリントとバッテリー影響
 - 🔋 **バッテリー効率** - 継続的なバックグラウンド動作に最適化
 - 🔲 **クイック設定タイル** - 通知シェードからワンタップでマスキングのON/OFFを切り替え
-- 🎛️ **ホーム画面トグル** - メイン画面のCompose製大型スイッチで素早く操作
+- 🎛️ **アプリ内トグル** - 設定画面のステータスカード内スイッチで素早く操作
 - 📳 **バイブレーションパターン選択** - マスクされた通知のバイブをshort/double/heart/longから選択可能
 
 ### 対応アプリ

@@ -1,1 +1,1 @@
-Privacy-focused notification masking for screen sharing and presentations
+Notification masking that keeps messages private from everyday prying eyes
