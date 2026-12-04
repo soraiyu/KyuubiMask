@@ -72,6 +72,20 @@ abstract class AbstractMaskStrategy : NotificationMaskStrategy {
             return false
         }
 
+        // Group summary notifications (e.g. WhatsApp posts one alongside each
+        // message) must not get their own masked notification, or a single
+        // message ends up appearing twice (#126). Cancel the original so no
+        // content leaks, but don't post a masked replacement — the individual
+        // notifications already produce theirs.
+        if (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) {
+            listenerService.cancelNotification(sbn.key)
+            if (BuildConfig.DEBUG) {
+                Log.d(TAG, "Cancelled group summary notification from $packageName (no masked replacement)")
+                DebugLogRepository.add("Cancelled summary: $packageName")
+            }
+            return true
+        }
+
         // Cancel the original notification first, before the permission check.
         // This ensures the original content is always hidden even when POST_NOTIFICATIONS
         // permission has not been granted (Android 13+).
