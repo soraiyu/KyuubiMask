@@ -6,6 +6,7 @@
 package com.rtneg.kyuubimask
 
 import android.Manifest
+import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -24,6 +25,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import com.rtneg.kyuubimask.data.DebugLogRepository
@@ -45,6 +47,9 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySettingsBinding
     private lateinit var prefsRepository: PreferencesRepository
 
+    // Guards the POST_NOTIFICATIONS prompt so onResume asks at most once per session
+    private var postNotificationsPrompted = false
+
     // Debug log polling (DEBUG builds only)
     private val debugHandler = Handler(Looper.getMainLooper())
     private val debugRefreshRunnable = object : Runnable {
@@ -57,6 +62,10 @@ class SettingsActivity : AppCompatActivity() {
     companion object {
         private const val DEBUG_POLL_INTERVAL_MS = 1000L
         private const val DONATE_URL = "https://github.com/sponsors/soraiyu"
+
+        // Distinct from the foreground service notification ID (1001) and from
+        // masked notifications, which are posted with a tag.
+        private const val TEST_NOTIFICATION_ID = 2002
 
         /** BCP-47 locale tag (empty = system default) paired with its display string resource. */
         private val LANGUAGE_OPTIONS = listOf(
@@ -105,6 +114,19 @@ class SettingsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         val notificationServiceEnabled = updateServiceStatus()
+        // Once onboarding is finished (including right after returning from it),
+        // give the POST_NOTIFICATIONS prompt a chance to appear in this session.
+        // onCreate deliberately skips it on first launch in favour of onboarding,
+        // which otherwise leaves new Android 13+ users with no opportunity to
+        // grant it until the app is restarted — and masked notifications cannot
+        // be posted without it. Prompt at most once per session; if it is still
+        // missing afterwards, the status area keeps a grant button visible.
+        if (!prefsRepository.isFirstLaunch && !postNotificationsPrompted &&
+            !hasPostNotificationPermission()
+        ) {
+            postNotificationsPrompted = true
+            checkNotificationPermission()
+        }
         // If notification listener permission is granted, request a rebind every time
         // the app is opened. This recovers from the stuck state where the service stops
         // working after long running or after a force-stop, without requiring a device
@@ -221,6 +243,16 @@ class SettingsActivity : AppCompatActivity() {
         // Permission button
         binding.btnPermission.setOnClickListener {
             openNotificationListenerSettings()
+        }
+
+        // Post-notification permission button (visible only while that permission is missing)
+        binding.btnPostNotificationPermission.setOnClickListener {
+            checkNotificationPermission()
+        }
+
+        // Test notification button: shows what a masked notification looks like
+        binding.btnTestNotification.setOnClickListener {
+            sendTestNotification()
         }
 
         // Language button
@@ -359,7 +391,49 @@ class SettingsActivity : AppCompatActivity() {
                 else R.color.status_inactive
             )
         )
+
+        // Each permission button is shown only while its permission is missing,
+        // so a fully set-up screen carries no stale "grant" calls to action.
+        binding.btnPermission.visibility =
+            if (hasNotificationListenerPermission) View.GONE else View.VISIBLE
+        binding.btnPostNotificationPermission.visibility =
+            if (hasNotificationListenerPermission && !hasPostNotificationPermission) {
+                View.VISIBLE
+            } else {
+                View.GONE
+            }
+
+        // The test notification only makes sense once notification access is granted.
+        binding.btnTestNotification.visibility =
+            if (hasNotificationListenerPermission) View.VISIBLE else View.GONE
+
         return hasNotificationListenerPermission
+    }
+
+    /**
+     * Posts a sample notification that looks exactly like a masked one — the app
+     * name as the title and the generic masked text as the body, on the same
+     * channel masked notifications use — so the user can pull down the shade
+     * and see what other people would see.
+     */
+    private fun sendTestNotification() {
+        // Without POST_NOTIFICATIONS (Android 13+) the test cannot be posted;
+        // route the tap into the permission request instead of failing silently.
+        if (!hasPostNotificationPermission()) {
+            checkNotificationPermission()
+            return
+        }
+        val notification = NotificationCompat.Builder(this, KyuubiMaskApp.CHANNEL_ID)
+            .setContentTitle(getString(R.string.app_name))
+            .setContentText(getString(R.string.masked_text))
+            .setSmallIcon(R.drawable.ic_mask)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setAutoCancel(true)
+            .build()
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        manager.notify(TEST_NOTIFICATION_ID, notification)
+        Toast.makeText(this, R.string.toast_test_notification_posted, Toast.LENGTH_LONG).show()
     }
 
     /**

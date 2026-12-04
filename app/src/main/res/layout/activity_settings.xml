@@ -48,6 +48,19 @@
             app:cornerRadius="8dp"
             android:layout_marginBottom="16dp" />
 
+        <!-- Post Notification Permission Button (shown only when notification access is
+             granted but POST_NOTIFICATIONS is still missing on Android 13+) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPostNotificationPermission"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_grant_post_notification"
+            android:textColor="@color/text_on_primary"
+            android:visibility="gone"
+            app:backgroundTint="@color/primary"
+            app:cornerRadius="8dp"
+            android:layout_marginBottom="16dp" />
+
         <!-- Status + Enable Card (horizontal) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -123,6 +136,18 @@
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Test Notification Button (shown once notification access is granted;
+             posts a sample so the user can see what a masked notification looks like) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestNotification"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_test_notification"
+            android:visibility="gone"
+            app:cornerRadius="8dp"
+            android:layout_marginBottom="16dp" />
 
         <!-- Apps to Mask Card -->
         <com.google.android.material.card.MaterialCardView

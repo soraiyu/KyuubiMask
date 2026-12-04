@@ -46,6 +46,10 @@
     <!-- Masked notification -->
     <string name="masked_text">新しい通知</string>
 
+    <!-- Test notification -->
+    <string name="btn_test_notification">テスト通知を送る</string>
+    <string name="toast_test_notification_posted">テスト通知を送信しました。通知シェードを開くと、マスクされた通知の見え方が確認できます。</string>
+
     <!-- Foreground Service -->
     <string name="service_channel_name">九尾マスク サービス</string>
     <string name="service_channel_description">通知マスクサービスを継続的に実行します</string>
@@ -58,7 +62,7 @@
     <string name="privacy_notice">通知の内容は端末外へ保存・送信しません。サービス状態やバイブレーションなどの設定のみ端末内に保存します。</string>
 
     <!-- Permissions -->
-    <string name="post_notification_permission_required">Android 13以降では通知の送信権限が必要です</string>
+    <string name="post_notification_permission_required">Android 13以降では通知の送信権限が必要です（許可しないとマスクした通知が表示されません）</string>
     <string name="post_notification_permission_granted">✅ 通知の送信権限が許可されています</string>
 
     <!-- Debug -->
@@ -74,7 +78,7 @@
     <!-- Onboarding -->
     <string name="onboarding_skip">スキップ</string>
     <string name="onboarding_next">次へ</string>
-    <string name="onboarding_start">始める</string>
+    <string name="onboarding_start">設定画面を開く</string>
     <string name="onboarding_page1_title">ようこそ！</string>
     <string name="onboarding_page1_desc">KyuubiMaskへようこそ！通知内容を隠してプライバシーを守ります。</string>
     <string name="onboarding_page2_title">どう動く？</string>
@@ -84,7 +88,7 @@
     <string name="onboarding_page4_title">あとで見たいときは？</string>
     <string name="onboarding_page4_desc">Androidの通知履歴を使ってください（設定 → 通知 → 通知履歴）</string>
     <string name="onboarding_page5_title">始めよう！</string>
-    <string name="onboarding_page5_desc">通知リスナー権限を許可してスタート！</string>
+    <string name="onboarding_page5_desc">あと少しです！次の画面の一覧で「九尾マスク」を選んでONにしてください。確認ダイアログが表示されたら「許可」を押せば完了です。</string>
 
     <!-- Privacy Dialog (shown on first launch) -->
     <string name="privacy_dialog_title">九尾マスクへようこそ</string>

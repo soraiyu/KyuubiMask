@@ -45,6 +45,10 @@
     
     <!-- Masked notification -->
     <string name="masked_text">New notification</string>
+
+    <!-- Test notification -->
+    <string name="btn_test_notification">Send a Test Notification</string>
+    <string name="toast_test_notification_posted">Test notification sent. Pull down the notification shade to see what a masked notification looks like.</string>
     
     <!-- Foreground Service -->
     <string name="service_channel_name">KyuubiMask Service</string>
@@ -58,7 +62,7 @@
     <string name="privacy_notice">Notification content is never stored or transmitted. Only settings (such as service state and vibration) are saved locally on your device.</string>
     
     <!-- Permissions -->
-    <string name="post_notification_permission_required">Notification permission required for Android 13+</string>
+    <string name="post_notification_permission_required">Notification permission required — without it, masked notifications can\'t be shown</string>
     <string name="post_notification_permission_granted">✅ Notification permission granted</string>
     
     <!-- Debug -->
@@ -74,7 +78,7 @@
     <!-- Onboarding -->
     <string name="onboarding_skip">Skip</string>
     <string name="onboarding_next">Next</string>
-    <string name="onboarding_start">Get Started</string>
+    <string name="onboarding_start">Open Settings</string>
     <string name="onboarding_page1_title">Welcome!</string>
     <string name="onboarding_page1_desc">Welcome to KyuubiMask! Hide notification content to protect your privacy.</string>
     <string name="onboarding_page2_title">How does it work?</string>
@@ -84,7 +88,7 @@
     <string name="onboarding_page4_title">Want to review later?</string>
     <string name="onboarding_page4_desc">Use Android\'s notification history (Settings → Notifications → Notification history).</string>
     <string name="onboarding_page5_title">Let\'s start!</string>
-    <string name="onboarding_page5_desc">Grant the notification listener permission to get started!</string>
+    <string name="onboarding_page5_desc">One last step! On the next screen, find \"KyuubiMask\" in the list and turn it on. A confirmation dialog will appear — tap \"Allow\" to finish.</string>
 
     <!-- Privacy Dialog (shown on first launch) -->
     <string name="privacy_dialog_title">Welcome to KyuubiMask</string>

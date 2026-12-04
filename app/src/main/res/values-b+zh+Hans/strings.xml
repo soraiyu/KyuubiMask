@@ -46,6 +46,10 @@
     <!-- Masked notification -->
     <string name="masked_text">新通知</string>
 
+    <!-- Test notification -->
+    <string name="btn_test_notification">发送测试通知</string>
+    <string name="toast_test_notification_posted">测试通知已发送。下拉通知栏即可查看掩码通知的显示效果。</string>
+
     <!-- Foreground Service -->
     <string name="service_channel_name">九尾面具服务</string>
     <string name="service_channel_description">保持通知遮罩服务持续运行</string>
@@ -58,7 +62,7 @@
     <string name="privacy_notice">通知内容不会被存储或传输。仅有服务状态和震动等设置会保存在本地设备上。</string>
 
     <!-- Permissions -->
-    <string name="post_notification_permission_required">Android 13 及以上版本需要通知发送权限</string>
+    <string name="post_notification_permission_required">Android 13 及以上版本需要通知发送权限（未授权时掩码通知将不会显示）</string>
     <string name="post_notification_permission_granted">✅ 通知发送权限已授予</string>
 
     <!-- Debug -->
@@ -74,7 +78,7 @@
     <!-- Onboarding -->
     <string name="onboarding_skip">跳过</string>
     <string name="onboarding_next">下一步</string>
-    <string name="onboarding_start">开始使用</string>
+    <string name="onboarding_start">打开设置</string>
     <string name="onboarding_page1_title">欢迎使用！</string>
     <string name="onboarding_page1_desc">欢迎使用九尾面具！隐藏通知内容，保护您的隐私安全。</string>
     <string name="onboarding_page2_title">如何运作？</string>
@@ -84,7 +88,7 @@
     <string name="onboarding_page4_title">想稍后查看？</string>
     <string name="onboarding_page4_desc">请使用 Android 的通知历史记录（设置 → 通知 → 通知历史记录）。</string>
     <string name="onboarding_page5_title">开始吧！</string>
-    <string name="onboarding_page5_desc">授予通知侦听权限即可开始使用！</string>
+    <string name="onboarding_page5_desc">最后一步！在下一个界面的列表中找到“九尾面具”并将其开启。出现确认对话框时，点击“允许”即可完成。</string>
 
     <!-- Privacy Dialog (shown on first launch) -->
     <string name="privacy_dialog_title">欢迎使用九尾面具</string>
