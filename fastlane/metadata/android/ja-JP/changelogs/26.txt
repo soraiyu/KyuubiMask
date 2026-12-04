@@ -1,0 +1,1 @@
+• Masked notifications no longer appear twice for a single message from apps that post group summary notifications (e.g. WhatsApp). Group summaries are no longer masked separately (#126)

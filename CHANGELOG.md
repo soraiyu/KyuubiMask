@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.14] - 2026-12-04
+
 ### Fixed
 - Masked notifications no longer appear twice for a single message from apps that post group summary notifications (e.g. WhatsApp). Group summaries are no longer masked separately (#126)
 
@@ -186,7 +188,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time debug log viewer
 - Complete offline operation
 
-[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.13...HEAD
+[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.14...HEAD
+[1.7.14]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.13...v1.7.14
 [1.7.13]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.12...v1.7.13
 [1.7.12]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.11...v1.7.12
 [1.7.11]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.10...v1.7.11
