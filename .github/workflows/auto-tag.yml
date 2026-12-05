@@ -21,9 +21,13 @@ concurrency:
 jobs:
   # Phase 1: Triggered by any regular (non-release/fdroid) PR merged to main,
   # or manually via workflow_dispatch.
-  # Creates a release/vX.Y.Z branch with version bumps + changelog updates,
-  # then opens a PR with the 'release' label.
-  # GitHub Actions never pushes directly to main — no branch protection bypass needed.
+  # First appends the merged PR's entry to CHANGELOG.md [Unreleased] with a
+  # direct commit on the base branch, so the entry stays on the base branch
+  # even if the release PR below is left unmerged.
+  # Then creates a release/vX.Y.Z branch with version bumps + changelog
+  # updates, and opens a PR with the 'release' label.
+  # Apart from that single changelog commit, GitHub Actions never pushes
+  # directly to main — no branch protection bypass needed.
   #
   # Prerequisites:
   #   • Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"
@@ -59,8 +63,116 @@ jobs:
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
 
+    # Append the merged PR as a single entry in CHANGELOG.md [Unreleased] and
+    # commit it directly on the base branch. Doing this on the base branch
+    # (instead of only on the release branch) means the entry is not lost
+    # when a release PR is left unmerged. The "Populate [Unreleased]" step
+    # below then sees existing content and keeps this curated entry as-is.
+    - name: Append merged PR entry to CHANGELOG on base branch
+      if: github.event_name == 'pull_request'
+      env:
+        PR_TITLE: ${{ github.event.pull_request.title }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        BASE: ${{ env.BASE_BRANCH }}
+      run: |
+        python3 - <<'PYEOF'
+        import re, os, sys
+
+        pr_title  = os.environ.get('PR_TITLE', '').strip()
+        pr_number = os.environ.get('PR_NUMBER', '').strip()
+        labels = [l.strip().lower() for l in os.environ.get('PR_LABELS', '').split(',') if l.strip()]
+
+        if not pr_title:
+            print('ℹ️  No PR title — skipping changelog append')
+            sys.exit(0)
+
+        # Section routing:
+        #   'bump: major' / 'bump: minor' label -> Added
+        #   title starting with "Fix"           -> Fixed
+        #   anything else                       -> Changed
+        if 'bump: major' in labels or 'bump: minor' in labels:
+            section = 'Added'
+        elif re.match(r'fix[\s:(]', pr_title, re.IGNORECASE):
+            section = 'Fixed'
+        else:
+            section = 'Changed'
+
+        entry = f'- {pr_title}'
+        if pr_number and f'(#{pr_number})' not in pr_title:
+            entry += f' (#{pr_number})'
+
+        with open('CHANGELOG.md', 'r') as f:
+            content = f.read()
+
+        unreleased_match = re.search(
+            r'^## \[Unreleased\]\n(.*?)(?=^## \[|\Z)',
+            content, re.MULTILINE | re.DOTALL
+        )
+        if not unreleased_match:
+            print('⚠️  No [Unreleased] section in CHANGELOG.md — skipping changelog append')
+            sys.exit(0)
+
+        body = unreleased_match.group(1)
+        if pr_number and f'(#{pr_number})' in body:
+            print(f'ℹ️  [Unreleased] already mentions PR #{pr_number} — skipping changelog append')
+            sys.exit(0)
+
+        # Split the [Unreleased] body into its ### subsections, keeping order.
+        ORDER = ['Added', 'Changed', 'Fixed']
+        parts = re.split(r'^(### .+)$', body, flags=re.MULTILINE)
+        preamble = parts[0]
+        subsections = []  # list of [name, body]
+        for i in range(1, len(parts), 2):
+            subsections.append([parts[i].replace('###', '').strip(), parts[i + 1]])
+
+        target = None
+        for sub in subsections:
+            if sub[0].lower() == section.lower():
+                target = sub
+                break
+        if target is None:
+            target = [section, '']
+            insert_at = len(subsections)
+            for i, sub in enumerate(subsections):
+                if sub[0] in ORDER and ORDER.index(sub[0]) > ORDER.index(section):
+                    insert_at = i
+                    break
+            subsections.insert(insert_at, target)
+
+        target_body = target[1].rstrip()
+        target[1] = (target_body + '\n' if target_body else '') + entry + '\n'
+
+        rebuilt = ''
+        if preamble.strip():
+            rebuilt += preamble.strip() + '\n\n'
+        for name, sub_body in subsections:
+            rebuilt += f'### {name}\n'
+            sub_body = sub_body.strip('\n')
+            if sub_body:
+                rebuilt += sub_body + '\n'
+            rebuilt += '\n'
+
+        content = content[:unreleased_match.start(1)] + '\n' + rebuilt + content[unreleased_match.end(1):]
+        with open('CHANGELOG.md', 'w') as f:
+            f.write(content)
+
+        print(f'✅ Appended to [Unreleased] → {section}: {entry}')
+        PYEOF
+
+        if git diff --quiet -- CHANGELOG.md; then
+          echo "ℹ️  CHANGELOG.md unchanged — nothing to commit"
+        else
+          git add CHANGELOG.md
+          git commit -m "chore: changelog entry for #${PR_NUMBER}"
+          git push origin "HEAD:${BASE}"
+          echo "✅ Changelog entry for PR #${PR_NUMBER} pushed to ${BASE}"
+        fi
+
     - name: Extract version and auto-bump if needed
       id: get_version
+      env:
+        PR_LABELS: ${{ github.event_name == 'pull_request' && join(github.event.pull_request.labels.*.name, ',') || '' }}
       run: |
         # Use the latest semver git tag as the authoritative "current version".
         # This keeps the release version in sync with what was actually published,
@@ -92,9 +204,25 @@ jobs:
           fi
           echo "📍 Latest git tag: $LATEST_TAG (code: $TAGGED_CODE) — using as base for version bump"
 
-          # Compute first candidate: latest_tag_patch + 1
+          # Decide the bump kind from the merged PR's labels:
+          #   'bump: major' -> major + 1, 'bump: minor' -> minor + 1,
+          #   otherwise (including workflow_dispatch, which has no PR) -> patch + 1.
+          # A missing label therefore always falls back to the historical patch bump.
+          BUMP="patch"
+          LABELS_NOSPACE=$(echo "${PR_LABELS:-}" | tr -d ' ')
+          case ",$LABELS_NOSPACE," in
+            *",bump:major,"*) BUMP="major" ;;
+            *",bump:minor,"*) BUMP="minor" ;;
+          esac
+          echo "🏷️  Bump kind: $BUMP (PR labels: ${PR_LABELS:-none})"
+
+          # Compute first candidate from the latest tag using the chosen bump kind
           IFS='.' read -ra PARTS <<< "$BASE_VERSION"
-          VERSION="${PARTS[0]}.${PARTS[1]}.$((${PARTS[2]} + 1))"
+          case "$BUMP" in
+            major) VERSION="$((${PARTS[0]} + 1)).0.0" ;;
+            minor) VERSION="${PARTS[0]}.$((${PARTS[1]} + 1)).0" ;;
+            *)     VERSION="${PARTS[0]}.${PARTS[1]}.$((${PARTS[2]} + 1))" ;;
+          esac
           VERSION_CODE=$((TAGGED_CODE + 1))
         elif [ -n "$GRADLE_VERSION" ] && echo "$GRADLE_VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
           # No tags yet: use the version in build.gradle.kts as the first release candidate.
@@ -246,8 +374,9 @@ jobs:
         if log_result.returncode == 0 and log_result.stdout.strip():
             commits = [l for l in log_result.stdout.strip().splitlines() if l.strip()][:MAX_COMMITS]
             for commit in commits:
-                # Skip release-automation commits (chore: release vX.Y.Z)
-                if re.match(r'^- chore: release v', commit, re.IGNORECASE):
+                # Skip release-automation commits (chore: release vX.Y.Z and
+                # the changelog-entry commits pushed by the append step above)
+                if re.match(r'^- chore: (release v|changelog entry for #)', commit, re.IGNORECASE):
                     continue
                 cat = categorize_line(commit)
                 new_sections.setdefault(cat, []).append(commit)
