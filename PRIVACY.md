@@ -27,6 +27,21 @@ KyuubiMaskは、ユーザーのプライバシーを最優先に設計されて�
 - **使用方法**: 通知をマスキングするために読み取り、内容を即座に置き換えます
 - **重要**: 通知の内容は一切保存されません
 
+#### VIBRATE
+- **目的**: 通知のバイブレーションに必要
+- **使用方法**: マスク済み通知を表示する際、通常の通知と同じように端末を振動させるためにのみ使用
+
+#### FOREGROUND_SERVICE
+- **目的**: マスキングサービスを継続して動作させるために必要
+- **使用方法**: 通知マスキングサービスをフォアグラウンドサービスとして実行し、システムに終了されにくくするために使用
+
+#### FOREGROUND_SERVICE_SPECIAL_USE
+- **目的**: Android 14以降で、フォアグラウンドサービスの種別として「specialUse」を宣言するために必要
+- **使用方法**: 通知マスキングは既定のサービス種別（メディア再生、位置情報など）に当てはまらないため、この種別を使用します。用途は「Notification privacy protection（通知のプライバシー保護）」としてシステムに申告しています
+
+#### DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION（参考）
+- F-Droidなどの権限一覧に表示されることがあります。これはAndroidXライブラリがアプリ内部のレシーバーを保護するために自動定義する署名レベルの権限で、保持できるのはアプリ自身だけです。他のアプリが取得したり、何かへアクセスしたりするためのものではありません
+
 ### ネットワーク接続
 
 - **インターネット接続権限なし**
@@ -58,6 +73,12 @@ KyuubiMaskは、ユーザーのプライバシーを最優先に設計されて�
 - ❌ 広告SDKなし
 - ❌ トラッキングSDKなし
 - ❌ Google Play Servicesなし
+
+### 開発支援リンク
+
+- 設定画面の「Support development ♥」リンクをタップすると、外部ブラウザでGitHub Sponsorsのページを開きます
+- 寄付先として、他にLiberapay、Ko-fi、Buy Me a Coffeeも用意しています
+- アプリ自体にインターネット接続権限はなく、リンク先ページの読み込みはブラウザが行います。アプリがデータを送信することはありません
 
 ### オープンソース
 
@@ -103,6 +124,21 @@ KyuubiMask is designed with user privacy as the top priority.
 - **Usage**: Read notifications to mask them, replacing content immediately
 - **Important**: Notification content is never stored
 
+#### VIBRATE
+- **Purpose**: Required for notification vibration
+- **Usage**: Only used to vibrate the device when a masked notification is posted, like a normal notification
+
+#### FOREGROUND_SERVICE
+- **Purpose**: Required to keep the masking service running
+- **Usage**: Runs the notification masking service as a foreground service, so the system is less likely to stop it
+
+#### FOREGROUND_SERVICE_SPECIAL_USE
+- **Purpose**: Required on Android 14+ to declare the foreground service type "specialUse"
+- **Usage**: Notification masking does not fit the predefined service types (media playback, location, etc.), so this type is used. The purpose is declared to the system as "Notification privacy protection"
+
+#### DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION (note)
+- This may appear in permission lists on F-Droid and elsewhere. It is a signature-level permission automatically defined by the AndroidX library to protect the app's internal receivers, and only the app itself can hold it. It does not allow any other app to obtain it or to access anything
+
 ### Network Connection
 
 - **No internet permission**
@@ -135,6 +171,12 @@ KyuubiMask is designed with user privacy as the top priority.
 - ❌ No tracking SDKs
 - ❌ No Google Play Services
 
+### Support Development Link
+
+- Tapping the "Support development ♥" link in Settings opens the GitHub Sponsors page in an external browser
+- Donations are also available via Liberapay, Ko-fi, and Buy Me a Coffee
+- The app itself has no internet permission; the linked page is loaded by your browser. The app sends no data
+
 ### Open Source
 
 This app is completely open source. You can review all the code:
@@ -156,4 +198,4 @@ https://github.com/soraiyu/KyuubiMask/issues
 
 ---
 
-最終更新 / Last Updated: 2026-02-13
+最終更新 / Last Updated: 2026-12-05
