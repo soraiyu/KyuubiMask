@@ -482,8 +482,11 @@ jobs:
         echo "📋 Review and merge the PR to trigger tag creation: $PR_URL"
 
   # Phase 2: Triggered when the release PR (with 'release' label, head = release/v*)
-  # is merged. Pushes the vX.Y.Z git tag. Tags are not restricted by branch
-  # protection rules, so no bypass is needed here either.
+  # is merged. Pushes the vX.Y.Z git tag, then dispatches the Release Build
+  # workflow explicitly: tags pushed with GITHUB_TOKEN do not trigger other
+  # workflows (GitHub restriction), while workflow_dispatch is exempt.
+  # Tags are not restricted by branch protection rules, so no bypass is
+  # needed here either.
   create-tag:
     if: >-
       github.event.pull_request.merged == true &&
@@ -495,6 +498,7 @@ jobs:
 
     permissions:
       contents: write  # push git tag
+      actions: write   # dispatch the Release Build workflow
 
     steps:
     - name: Checkout code
@@ -509,6 +513,8 @@ jobs:
         git config user.email "github-actions[bot]@users.noreply.github.com"
 
     - name: Create and push tag
+      env:
+        GH_TOKEN: ${{ github.token }}
       run: |
         VERSION=$(grep -E '^\s*versionName\s*=\s*"' app/build.gradle.kts | sed -E 's/.*"(.+)".*/\1/')
         TAG="v$VERSION"
@@ -525,3 +531,7 @@ jobs:
         git push origin "$TAG"
 
         echo "✅ Tag $TAG created and pushed successfully!"
+
+        echo "🚀 Dispatching Release Build workflow for $TAG"
+        gh workflow run release.yml --repo "$GITHUB_REPOSITORY" -f tag_name="$TAG"
+        echo "✅ Release Build dispatched for $TAG"
