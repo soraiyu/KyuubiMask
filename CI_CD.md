@@ -83,7 +83,9 @@ KyuubiMask には GitHub Actions による自動ビルドシステムが組み�
 **Phase 2 — タグ作成** (リリースPRマージ時):
 1. ✅ `main` をチェックアウト
 2. 🏷️ バージョンタグ（例: `v1.8.0`）を作成してpush
-3. タグのpushにより、自動的に Release Build ワークフローが起動
+3. 🚀 Release Build ワークフローを明示的に起動（`workflow_dispatch`）
+
+> ⚠️ GITHUB_TOKEN でpushされたタグは、GitHub の仕様により他のワークフローを起動しません（タグpushトリガーが効かない）。そのため Phase 2 の最後で Release Build を dispatch しています（`workflow_dispatch` はこの制限の対象外）。
 
 **メリット**:
 - すべての処理は `main` へ直接pushしないため、**ブランチ保護ルールのバイパスは不要**
@@ -123,8 +125,8 @@ GitHub Actions がPRを作成できるよう設定が必要です（ブランチ
 ### 3. Release Build (release.yml)
 
 **トリガー条件**:
-- `v*` 形式のタグを作成した時 (例: `v1.0.1`, `v2.0.0`)
-- Auto Tag ワークフローによって自動作成されたタグ
+- `v*` 形式のタグを手動でpushした時 (例: `v1.0.1`, `v2.0.0`)
+- Auto Tag ワークフローからの明示的な起動（Phase 2 がタグ作成直後に dispatch）
 - 手動実行 (GitHub Actions の UI から)
 
 **実行内容**:
