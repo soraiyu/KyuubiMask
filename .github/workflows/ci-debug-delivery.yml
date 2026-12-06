@@ -1,0 +1,74 @@
+name: CI Debug Delivery
+
+# Publishes the debug APK from a successful Android CI run to the rolling
+# `ci-latest` prerelease, so anyone (including Fuwa's bench verification)
+# can download it without a GitHub login.
+# Download: https://github.com/soraiyu/KyuubiMask/releases/download/ci-latest/kyuubimask-debug.apk
+#
+# Design (separation of build and publish, to avoid the "pwn request" pattern):
+# - Triggered by `workflow_run`, not by the PR itself. It runs from the
+#   default branch's workflow definition, in the base-repo context.
+# - It NEVER checks out or executes code from the PR. It only downloads the
+#   finished artifact and uploads it to the prerelease.
+# - Publishing is limited to same-repo sources: pushes to main and PRs from
+#   branches inside this repository. Fork PRs are excluded: their runs use a
+#   read-only token, and their build would be signed with a throwaway key.
+# - The prerelease never becomes "Latest", so Obtainium / F-Droid are
+#   unaffected. Release assets of a public repo are downloadable without login
+#   (unlike Actions artifacts, which require authentication).
+
+on:
+  workflow_run:
+    workflows: [ "Android CI" ]
+    types: [ completed ]
+
+permissions:
+  contents: write   # create/update the ci-latest prerelease
+  actions: read     # download the artifact from the completed run
+
+jobs:
+  publish:
+    name: Publish debug APK to ci-latest
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.fork == false &&
+      (
+        github.event.workflow_run.event == 'push' ||
+        github.event.workflow_run.event == 'pull_request'
+      )
+    steps:
+    - name: Download the debug APK artifact
+      uses: actions/download-artifact@v6
+      with:
+        name: app-debug
+        run-id: ${{ github.event.workflow_run.id }}
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        path: ./artifact
+
+    - name: Publish to the ci-latest prerelease
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      run: |
+        APK=$(find artifact -name 'app-debug.apk' | head -n 1)
+        if [ -z "$APK" ]; then
+          echo "❌ app-debug.apk not found in the artifact" >&2
+          exit 1
+        fi
+        cp "$APK" kyuubimask-debug.apk
+        ls -lh kyuubimask-debug.apk
+
+        # Create the rolling prerelease on first use (prereleases are never "Latest")
+        if ! gh release view ci-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          gh release create ci-latest --repo "$GITHUB_REPOSITORY" \
+            --prerelease \
+            --title "CI debug build (latest)" \
+            --notes "Rolling debug build from the latest successful Android CI run. For testing only — not a release."
+        fi
+
+        gh release upload ci-latest kyuubimask-debug.apk --repo "$GITHUB_REPOSITORY" --clobber
+        gh release edit ci-latest --repo "$GITHUB_REPOSITORY" \
+          --notes "Rolling debug build from the latest successful Android CI run. For testing only — not a release. Built from commit ${HEAD_SHA} (branch ${HEAD_BRANCH}). Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/ci-latest/kyuubimask-debug.apk"
+        echo "✅ Published to https://github.com/${GITHUB_REPOSITORY}/releases/tag/ci-latest"
