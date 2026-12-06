@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-06
+
+### Added
+- Add light mode with in-app theme selector (follows system by default) (#138)
+### Fixed
+- Fix release flow (A): remove direct push to main, auto-label on pull_request (#134)
+### Changed
+- ci: dispatch Release Build from Auto Tag Phase 2
+- docs: Release Build is dispatched by Auto Tag, not tag push
+- Docs: update PRIVACY.md, rewrite FDROID.md, drop stale F-Droid metadata (#135)
+- Label-based version bumps and automatic changelog entries (#133)
+
 ## [1.7.15] - 2026-12-04
 
 ### Added
@@ -200,7 +212,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time debug log viewer
 - Complete offline operation
 
-[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.15...HEAD
+[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.15...v1.8.0
 [1.7.15]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.14...v1.7.15
 [1.7.14]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.13...v1.7.14
 [1.7.13]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.12...v1.7.13

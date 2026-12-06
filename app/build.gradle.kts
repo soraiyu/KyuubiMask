@@ -17,8 +17,8 @@ android {
         applicationId = "com.rtneg.kyuubimask"
         minSdk = 26
         targetSdk = 35
-        versionCode = 27
-        versionName = "1.7.15"
+        versionCode = 28
+        versionName = "1.8.0"
     }
 
     buildTypes {
