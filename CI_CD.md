@@ -54,6 +54,7 @@ KyuubiMask には GitHub Actions による自動ビルドシステムが組み�
 アプリに影響しないファイルの例:
 - `.github/workflows/` — GitHub Actions ワークフロー
 - `*.md` — ドキュメント (README, CHANGELOG など)
+- `fastlane/metadata/android/*/images/` — ストア掲載用の画像（スクリーンショット等）。fastlane のその他のファイル（説明文・チェンジログ）はアプリに影響するものとして扱う
 - `LICENSE`, `SECURITY.md` など
 
 ### 3. Auto Tag on PR Merge (auto-tag.yml)
