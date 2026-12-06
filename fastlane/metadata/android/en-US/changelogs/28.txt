@@ -1,0 +1,6 @@
+• Add light mode with in-app theme selector (follows system by default) (#138)
+• Fix release flow (A): remove direct push to main, auto-label on pull_request (#134)
+• ci: dispatch Release Build from Auto Tag Phase 2
+• docs: Release Build is dispatched by Auto Tag, not tag push
+• Docs: update PRIVACY.md, rewrite FDROID.md, drop stale F-Droid metadata (#135)
+• Label-based version bumps and automatic changelog entries (#133)
