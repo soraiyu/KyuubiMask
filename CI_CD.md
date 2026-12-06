@@ -57,6 +57,8 @@ KyuubiMask には GitHub Actions による自動ビルドシステムが組み�
 - `fastlane/metadata/android/*/images/` — ストア掲載用の画像（スクリーンショット等）。fastlane のその他のファイル（説明文・チェンジログ）はアプリに影響するものとして扱う
 - `LICENSE`, `SECURITY.md` など
 
+なお、フォークからの PR ではこのワークフロー自体を実行しない。フォーク側の GITHUB_TOKEN は読み取り専用でラベル操作ができないため、失敗して赤チェックが付くことを防ぐ目的である。
+
 ### 3. Auto Tag on PR Merge (auto-tag.yml)
 
 **トリガー条件**:
