@@ -106,6 +106,13 @@
     <string name="language_chinese_simplified">中文（简体）</string>
     <string name="language_chinese_traditional">中文（繁體）</string>
     <string name="language_dialog_title">言語を選択</string>
+    <string name="label_theme_settings">テーマ</string>
+    <string name="label_theme_settings_description">アプリの外観を選択します</string>
+    <string name="btn_theme_change">変更</string>
+    <string name="theme_system_default">システムのデフォルト</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="theme_dialog_title">テーマを選択</string>
 
     <!-- Version -->
     <string name="label_version">バージョン %s</string>

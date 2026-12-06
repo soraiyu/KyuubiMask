@@ -106,6 +106,13 @@
     <string name="language_chinese_simplified">中文（简体）</string>
     <string name="language_chinese_traditional">中文（繁體）</string>
     <string name="language_dialog_title">选择语言</string>
+    <string name="label_theme_settings">主题</string>
+    <string name="label_theme_settings_description">选择应用外观</string>
+    <string name="btn_theme_change">更改</string>
+    <string name="theme_system_default">系统默认</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_dialog_title">选择主题</string>
 
     <!-- Version -->
     <string name="label_version">版本 %s</string>
