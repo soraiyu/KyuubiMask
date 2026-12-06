@@ -150,6 +150,25 @@ GitHub Actions がPRを作成できるよう設定が必要です（ブランチ
 - `ANDROID_KEY_ALIAS`
 - `ANDROID_KEY_PASSWORD`
 
+### 4. CI Debug Delivery (ci-debug-delivery.yml)
+
+**トリガー条件**:
+- Android CI の実行が成功して完了した時（`workflow_run` イベント）
+
+**実行内容**:
+1. 成功した Android CI 実行の成果物 `app-debug` をダウンロード
+2. `ci-latest` プレリリースに `kyuubimask-debug.apk` としてアップロード（上書き）
+3. リリースノートにビルド元のコミット SHA とブランチを記録
+
+**ダウンロード URL（ログイン不要）**:
+https://github.com/soraiyu/KyuubiMask/releases/download/ci-latest/kyuubimask-debug.apk
+
+**設計上の注意（pwn request 対策）**:
+- 公開はビルドと分離している。公開ワークフローは `workflow_run` トリガーで、PR のコードをチェックアウトも実行もしない（成果物を移すだけ）
+- 公開対象は同一リポジトリ内のブランチからの PR と main への push のみ。フォークからの PR は対象外
+- `ci-latest` はプレリリースのため、GitHub の「Latest」にはならず、Obtainium / F-Droid にも影響しない
+- Release のアセットは公開リポジトリではログインなしでダウンロードできる（Actions の成果物とは異なり、こちらは認証の内側にある）
+
 ## 使い方
 
 ### ビルドされたAPKを取得する
@@ -174,6 +193,14 @@ GitHub Actions がPRを作成できるよう設定が必要です（ブランチ
 3. Assets から `app-release.apk` をダウンロード
 
 **困ったら**: [DOWNLOAD_APK.md の詳細ガイド](DOWNLOAD_APK.md#方法2-github-releases-からダウンロード)
+
+#### 方法3: ci-latest プレリリースから（ログイン不要・最新デバッグ版）
+
+Android CI が成功するたびに、最新のデバッグ APK が `ci-latest` プレリリースに上書きで置かれる。決まった URL から直接ダウンロードできる：
+
+https://github.com/soraiyu/KyuubiMask/releases/download/ci-latest/kyuubimask-debug.apk
+
+実機確認用。フォークからの PR のビルドはここには置かれない。
 
 ### ビルドステータスの確認
 
