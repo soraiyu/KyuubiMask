@@ -62,7 +62,13 @@ jobs:
         # If any changed file matches, we should NOT skip the version bump.
         APP_PATTERN="^(app/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle/|gradlew$|gradlew\.bat$|gradle\.properties$|fastlane/|metadata/|scripts/)"
 
-        if echo "$CHANGED_FILES" | grep -qE "$APP_PATTERN"; then
+        # Store-listing images (screenshots, icon, feature graphic) do not affect
+        # the app build or the release contents, so they never count as
+        # app-affecting on their own. Other fastlane files (descriptions,
+        # changelogs) still do.
+        APP_FILES=$(echo "$CHANGED_FILES" | grep -vE "^fastlane/metadata/android/[^/]+/images/" || true)
+
+        if echo "$APP_FILES" | grep -qE "$APP_PATTERN"; then
           echo "⚙️  App-affecting file(s) detected — removing skip-release label (if present)"
           if gh pr edit "$PR_NUMBER" --repo "$REPO" --remove-label "skip-release"; then
             echo "✅ skip-release label removed"
