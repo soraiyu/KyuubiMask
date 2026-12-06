@@ -27,6 +27,7 @@ class PreferencesRepository(context: Context) {
         private const val KEY_NOTIFICATION_VIBRATE = "notification_vibrate"
         private const val KEY_VIBE_PATTERN = VibrationPatterns.PREF_KEY_VIBE_PATTERN
         private const val KEY_APP_ENABLED_PREFIX = "app_enabled_"
+        private const val KEY_THEME_MODE = "theme_mode"
         private const val KEY_IS_FIRST_LAUNCH = "is_first_launch"
         private const val KEY_USER_SELECTED_PACKAGES = "user_selected_packages"
 
@@ -120,6 +121,19 @@ class PreferencesRepository(context: Context) {
             .putBoolean(KEY_APP_ENABLED_PREFIX + packageName, enabled)
             .apply()
     }
+
+    /**
+     * App theme mode, stored as an AppCompatDelegate MODE_NIGHT_* value.
+     * Defaults to MODE_NIGHT_FOLLOW_SYSTEM (-1) so the app follows the system setting.
+     * Applied at startup in KyuubiMaskApp and immediately when changed in Settings.
+     */
+    var themeMode: Int
+        get() = preferences.getInt(KEY_THEME_MODE, -1)
+        set(value) {
+            preferences.edit()
+                .putInt(KEY_THEME_MODE, value)
+                .apply()
+        }
 
     /**
      * Whether this is the first time the app has been launched.

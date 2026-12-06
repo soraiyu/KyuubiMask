@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.KyuubiMask" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.KyuubiMask" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/text_on_primary</item>
         <item name="android:colorBackground">@color/background</item>

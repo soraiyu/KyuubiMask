@@ -75,6 +75,13 @@ class SettingsActivity : AppCompatActivity() {
             "zh-Hans" to R.string.language_chinese_simplified,
             "zh-Hant" to R.string.language_chinese_traditional,
         )
+
+        /** AppCompatDelegate MODE_NIGHT_* value paired with its display string resource. */
+        private val THEME_OPTIONS = listOf(
+            AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM to R.string.theme_system_default,
+            AppCompatDelegate.MODE_NIGHT_NO to R.string.theme_light,
+            AppCompatDelegate.MODE_NIGHT_YES to R.string.theme_dark,
+        )
     }
     
     // Request notification permission for Android 13+
@@ -257,6 +264,9 @@ class SettingsActivity : AppCompatActivity() {
 
         // Language button
         setupLanguageButton()
+
+        // Theme button
+        setupThemeButton()
 
         // Debug log panel (DEBUG builds only)
         if (BuildConfig.DEBUG) {
@@ -491,6 +501,43 @@ class SettingsActivity : AppCompatActivity() {
                     LocaleListCompat.forLanguageTags(tag)
                 }
                 AppCompatDelegate.setApplicationLocales(localeList)
+                dialog.dismiss()
+            }
+            .show()
+    }
+
+    /**
+     * Sets up the Theme button. Shows the current theme mode and opens a picker on click.
+     * The choice is persisted in PreferencesRepository and applied immediately via
+     * AppCompatDelegate.setDefaultNightMode(); KyuubiMaskApp re-applies it on app start.
+     */
+    private fun setupThemeButton() {
+        updateCurrentThemeLabel()
+        binding.btnTheme.setOnClickListener {
+            showThemePickerDialog()
+        }
+    }
+
+    /** Updates the current theme label to reflect the saved theme mode. */
+    private fun updateCurrentThemeLabel() {
+        val labelRes = THEME_OPTIONS.firstOrNull { it.first == prefsRepository.themeMode }?.second
+            ?: R.string.theme_system_default
+        binding.tvCurrentTheme.text = getString(labelRes)
+    }
+
+    /** Shows an AlertDialog for the user to pick a theme mode. */
+    private fun showThemePickerDialog() {
+        val modes = THEME_OPTIONS.map { it.first }.toTypedArray()
+        val labels = THEME_OPTIONS.map { getString(it.second) }.toTypedArray()
+        val currentIndex = THEME_OPTIONS.indexOfFirst { it.first == prefsRepository.themeMode }
+            .coerceAtLeast(0)
+
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.theme_dialog_title))
+            .setSingleChoiceItems(labels, currentIndex) { dialog, which ->
+                val mode = modes[which]
+                prefsRepository.themeMode = mode
+                AppCompatDelegate.setDefaultNightMode(mode)
                 dialog.dismiss()
             }
             .show()

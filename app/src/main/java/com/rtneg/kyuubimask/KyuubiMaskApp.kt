@@ -9,6 +9,7 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
+import androidx.appcompat.app.AppCompatDelegate
 import com.rtneg.kyuubimask.data.PreferencesRepository
 
 /**
@@ -29,6 +30,8 @@ class KyuubiMaskApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Apply the saved theme mode (default: follow system) before any UI is created
+        AppCompatDelegate.setDefaultNightMode(prefsRepository.themeMode)
         createNotificationChannel()
     }
 
