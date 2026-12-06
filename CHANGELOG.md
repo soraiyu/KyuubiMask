@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.16] - 2026-12-06
+
+### Changed
+- Docs: add F-Droid screenshots (en-US) (#137)
+
 ## [1.7.15] - 2026-12-04
 
 ### Added
@@ -200,7 +205,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time debug log viewer
 - Complete offline operation
 
-[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.15...HEAD
+[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.16...HEAD
+[1.7.16]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.15...v1.7.16
 [1.7.15]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.14...v1.7.15
 [1.7.14]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.13...v1.7.14
 [1.7.13]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.12...v1.7.13
