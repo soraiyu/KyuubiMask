@@ -11,7 +11,10 @@ jobs:
   label-skip-release:
     # Don't run on the automated release PRs created by auto-tag.yml
     # Don't run on the automated F-Droid metadata PRs created by update-fdroid.yml
+    # Don't run on fork PRs: their GITHUB_TOKEN is read-only, so the label
+    # operations below would fail and leave a red check on the PR.
     if: >-
+      github.event.pull_request.head.repo.fork == false &&
       !contains(github.event.pull_request.labels.*.name, 'release') &&
       !contains(github.event.pull_request.labels.*.name, 'fdroid')
     name: Apply skip-release label for non-app changes
