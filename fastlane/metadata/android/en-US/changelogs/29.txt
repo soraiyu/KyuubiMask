@@ -1,0 +1,2 @@
+• New app icon: cute fox mask (#144)
+• Skip auto-label on fork PRs (#143)
