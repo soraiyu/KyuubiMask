@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cute fox mask (launcher foreground) -->
+    <!-- Ears -->
+    <path
+        android:fillColor="#F26038"
+        android:pathData="M36,46 C29,36 29,26 33.5,19.5 C35,17.5 37.5,17.5 39.5,19.5 C45,25 48,34 48.5,42 Z" />
+    <path
+        android:fillColor="#F26038"
+        android:pathData="M72,46 C79,36 79,26 74.5,19.5 C73,17.5 70.5,17.5 68.5,19.5 C63,25 60,34 59.5,42 Z" />
+    <path
+        android:fillColor="#F98A4B"
+        android:pathData="M37.5,40 C34,33 34,27 36.5,23.5 C40,27 42.5,32 43,38 Z" />
+    <path
+        android:fillColor="#F98A4B"
+        android:pathData="M70.5,40 C74,33 74,27 71.5,23.5 C68,27 65.5,32 65,38 Z" />
+    <!-- Face -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#F26038"
+        android:strokeWidth="2.5"
+        android:pathData="M27,57 A27,27 0 1,1 81,57 A27,27 0 1,1 27,57 Z" />
+    <!-- Cheek markings -->
+    <path
+        android:fillColor="#F98A4B"
+        android:pathData="M31.5,62 C34.5,68 40,71 45.5,70.5 C40.5,66.8 36,64.3 31.5,62 Z" />
+    <path
+        android:fillColor="#F98A4B"
+        android:pathData="M76.5,62 C73.5,68 68,71 62.5,70.5 C67.5,66.8 72,64.3 76.5,62 Z" />
+    <!-- Closed happy eyes -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#E4652F"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M38,60.5 C41,55.8 47,55.8 50,60.5" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#E4652F"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M58,60.5 C61,55.8 67,55.8 70,60.5" />
+    <!-- Blush -->
+    <path
+        android:fillColor="#FAB4AE"
+        android:fillAlpha="0.85"
+        android:pathData="M34.4,72 A4.6,3.4 0 1,1 43.6,72 A4.6,3.4 0 1,1 34.4,72 Z" />
+    <path
+        android:fillColor="#FAB4AE"
+        android:fillAlpha="0.85"
+        android:pathData="M64.4,72 A4.6,3.4 0 1,1 73.6,72 A4.6,3.4 0 1,1 64.4,72 Z" />
+    <!-- Nose -->
+    <path
+        android:fillColor="#4A3F3E"
+        android:pathData="M50.3,64.8 L57.7,64.8 C57.7,67.3 55.9,69.2 54,69.2 C52.1,69.2 50.3,67.3 50.3,64.8 Z" />
+</vector>

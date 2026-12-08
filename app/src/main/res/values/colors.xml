@@ -33,4 +33,7 @@
 
     <!-- Icon colors -->
     <color name="mask_off_icon">#9E9E9E</color>
+
+    <!-- Launcher icon background (fox orange) -->
+    <color name="ic_launcher_background">#F6882D</color>
 </resources>
