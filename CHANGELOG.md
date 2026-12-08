@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-08
+
+### Added
+- New app icon: cute fox mask (#144)
+### Changed
+- Skip auto-label on fork PRs (#143)
+
 ## [1.8.0] - 2026-12-06
 
 ### Added
@@ -212,7 +219,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time debug log viewer
 - Complete offline operation
 
-[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.1...HEAD
+[1.8.1]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.15...v1.8.0
 [1.7.15]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.14...v1.7.15
 [1.7.14]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.13...v1.7.14
