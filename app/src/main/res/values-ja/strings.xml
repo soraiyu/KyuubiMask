@@ -84,13 +84,13 @@
     <string name="onboarding_page1_title">ようこそ！</string>
     <string name="onboarding_page1_desc">KyuubiMaskへようこそ！通知内容を隠してプライバシーを守ります。</string>
     <string name="onboarding_page2_title">どう動く？</string>
-    <string name="onboarding_page2_desc">通知内容を一般テキストに置き換えます。タップすると内容を見せずに元のアプリが開きます。</string>
+    <string name="onboarding_page2_desc">通知内容を「新しい通知」という定型文に置き換えます。タップすると内容を見せずに元のアプリが開きます。</string>
     <string name="onboarding_page3_title">プライバシー最優先</string>
     <string name="onboarding_page3_desc">通知内容は一切保存・表示しません。実用上は他人に内容が読まれるリスクを大幅に減らせます。</string>
     <string name="onboarding_page4_title">あとで見たいときは？</string>
     <string name="onboarding_page4_desc">Androidの通知履歴を使ってください（設定 → 通知 → 通知履歴）</string>
     <string name="onboarding_page5_title">続ける前に — 必ずお読みください</string>
-    <string name="onboarding_page5_desc">次のステップでは Android の「通知へのアクセス」設定を開きます。そこで九尾マスクを有効にすると、このアプリは端末に届くすべての通知（内容を含む）を読み取ることができるようになります。\n\nこのアクセスの用途は1つだけです。通知内容を一般的なテキストに置き換え、他人に読まれないようにすることです。\n\n• 通知内容はメモリ上でのみ処理され、保存されることはありません\n• このアプリにはインターネット権限がありません — どこにも送信できません\n• アクセスは Android の設定からいつでもオフにできます\n\n次の画面の一覧で「九尾マスク」を選んでONにしてください。確認ダイアログが表示されたら「許可」を押せば完了です。</string>
+    <string name="onboarding_page5_desc">次のステップでは Android の「通知へのアクセス」設定を開きます。そこで九尾マスクを有効にすると、このアプリは端末に届くすべての通知（内容を含む）を読み取ることができるようになります。\n\nこのアクセスの用途は1つだけです。通知内容を「新しい通知」という定型文に置き換え、他人に読まれないようにすることです。\n\n• 通知内容はメモリ上でのみ処理され、保存されることはありません\n• このアプリにはインターネット権限がありません — どこにも送信できません\n• アクセスは Android の設定からいつでもオフにできます\n\n次の画面の一覧で「九尾マスク」を選んでONにしてください。確認ダイアログが表示されたら「許可」を押せば完了です。</string>
 
     <!-- Privacy Dialog (shown on first launch) -->
     <string name="privacy_dialog_title">九尾マスクへようこそ</string>
