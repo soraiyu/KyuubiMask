@@ -5,8 +5,8 @@
 
     <!-- Status -->
     <string name="label_status">服务状态</string>
-    <string name="status_active">保护中</string>
-    <string name="status_disabled">已停用</string>
+    <string name="status_active">遮罩已开启</string>
+    <string name="status_disabled">正常显示（遮罩已关闭）</string>
     <string name="status_permission_required">⚠️ 需要权限</string>
     <string name="status_checking">检查中…</string>
 
@@ -119,11 +119,11 @@
 
     <!-- Quick Settings Tile -->
     <string name="tile_label_masking_on">遮罩已开启</string>
-    <string name="tile_label_masking_off">遮罩已关闭</string>
+    <string name="tile_label_masking_off">正常显示</string>
 
     <!-- Main Toggle Screen -->
-    <string name="toggle_status_masking_on">遮罩已启用\n（正在隐藏通知）</string>
-    <string name="toggle_status_masking_off">遮罩已停用\n（正在显示通知）</string>
+    <string name="toggle_status_masking_on">遮罩已开启\n（正在隐藏通知）</string>
+    <string name="toggle_status_masking_off">正常显示\n（正在显示通知）</string>
     <string name="toggle_hint">点击切换</string>
 
     <!-- Donation -->

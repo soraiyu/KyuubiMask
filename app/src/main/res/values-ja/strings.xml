@@ -5,8 +5,8 @@
 
     <!-- Status -->
     <string name="label_status">サービス状態</string>
-    <string name="status_active">保護中</string>
-    <string name="status_disabled">無効</string>
+    <string name="status_active">マスク中</string>
+    <string name="status_disabled">通常表示（マスクOFF）</string>
     <string name="status_permission_required">⚠️ 権限が必要です</string>
     <string name="status_checking">確認中…</string>
 
@@ -122,7 +122,7 @@
     <string name="tile_label_masking_off">通常表示</string>
 
     <!-- Main Toggle Screen -->
-    <string name="toggle_status_masking_on">マスク有効\n(通知を隠しています)</string>
+    <string name="toggle_status_masking_on">マスク中\n(通知を隠しています)</string>
     <string name="toggle_status_masking_off">通常表示\n(通知をそのまま表示)</string>
     <string name="toggle_hint">タップで切り替え</string>
 
