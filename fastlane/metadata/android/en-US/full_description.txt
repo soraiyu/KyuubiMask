@@ -12,7 +12,7 @@ KyuubiMask is a privacy-first notification masking tool that protects your sensi
 ✨ FEATURES
 • Masks notifications from any app you choose with generic text
 • Tapping a masked notification opens the original app directly, without revealing any content
-• Built-in presets for Slack, Discord, WhatsApp, and LINE
+• Built-in presets for Slack, Discord, WhatsApp, LINE, Telegram, Messenger, KakaoTalk, Signal, and WeChat
 • Per-app toggle to choose which apps to mask
 • Quick Settings tile for one-tap masking toggle
 • Simple on/off toggle to enable or disable the service
@@ -21,7 +21,7 @@ KyuubiMask is a privacy-first notification masking tool that protects your sensi
 • Lightweight and efficient
 
 📱 SUPPORTED APPS
-KyuubiMask works with any installed app — select additional targets via the "Add custom apps…" button in Settings. Slack, Discord, WhatsApp, and LINE are available as built-in presets.
+KyuubiMask works with any installed app — select additional targets via the "Add custom apps…" button in Settings. Slack, Discord, WhatsApp, LINE, Telegram, Messenger, KakaoTalk, Signal, and WeChat are available as built-in presets.
 
 🎯 PERFECT FOR
 • Everyday privacy on trains, at work, and at home

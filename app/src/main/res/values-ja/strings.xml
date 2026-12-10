@@ -21,11 +21,16 @@
     <string name="label_app_discord">Discord</string>
     <string name="label_app_whatsapp">WhatsApp</string>
     <string name="label_app_line">LINE</string>
+    <string name="label_app_telegram">Telegram</string>
+    <string name="label_app_messenger">Messenger</string>
+    <string name="label_app_kakaotalk">KakaoTalk</string>
+    <string name="label_app_signal">Signal</string>
+    <string name="label_app_wechat">WeChat</string>
     <string name="btn_add_custom_apps">カスタムアプリを追加…</string>
 
     <!-- Select Apps screen -->
     <string name="label_select_apps_title">マスク対象アプリを選択</string>
-    <string name="label_select_apps_hint">マスクしたいアプリにチェックを入れてください</string>
+    <string name="label_select_apps_hint">マスクしたいその他のアプリにチェックを入れてください。ビルトインプリセットのアプリは設定画面で管理します。</string>
     <string name="label_work_profile">仕事用</string>
     <string name="chip_work_only">仕事用のみ</string>
 

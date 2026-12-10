@@ -21,11 +21,16 @@
     <string name="label_app_discord">Discord</string>
     <string name="label_app_whatsapp">WhatsApp</string>
     <string name="label_app_line">LINE</string>
+    <string name="label_app_telegram">Telegram</string>
+    <string name="label_app_messenger">Messenger</string>
+    <string name="label_app_kakaotalk">KakaoTalk</string>
+    <string name="label_app_signal">Signal</string>
+    <string name="label_app_wechat">WeChat</string>
     <string name="btn_add_custom_apps">Add custom apps…</string>
 
     <!-- Select Apps screen -->
     <string name="label_select_apps_title">Select Apps to Mask</string>
-    <string name="label_select_apps_hint">Check any app you want to mask notifications from</string>
+    <string name="label_select_apps_hint">Check any other app you want to mask notifications from. Built-in preset apps are managed from Settings.</string>
     <string name="label_work_profile">Work</string>
     <string name="chip_work_only">Work only</string>
     

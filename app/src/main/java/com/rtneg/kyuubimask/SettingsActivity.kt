@@ -10,11 +10,13 @@ import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.UserManager
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.view.View
@@ -31,10 +33,7 @@ import androidx.core.os.LocaleListCompat
 import com.rtneg.kyuubimask.data.DebugLogRepository
 import com.rtneg.kyuubimask.data.PreferencesRepository
 import com.rtneg.kyuubimask.databinding.ActivitySettingsBinding
-import com.rtneg.kyuubimask.strategy.DiscordMaskStrategy
-import com.rtneg.kyuubimask.strategy.LineMaskStrategy
-import com.rtneg.kyuubimask.strategy.SlackMaskStrategy
-import com.rtneg.kyuubimask.strategy.WhatsAppMaskStrategy
+import com.rtneg.kyuubimask.databinding.ItemPresetAppBinding
 import com.google.android.material.switchmaterial.SwitchMaterial
 
 /**
@@ -120,6 +119,8 @@ class SettingsActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Rebuild preset rows so installs/uninstalls since last visit are reflected.
+        setupPresetApps()
         val notificationServiceEnabled = updateServiceStatus()
         // Once onboarding is finished (including right after returning from it),
         // give the POST_NOTIFICATIONS prompt a chance to appear in this session.
@@ -236,11 +237,8 @@ class SettingsActivity : AppCompatActivity() {
         // Vibration pattern selection
         setupVibePatternSpinner()
 
-        // Apps to Mask toggles
-        setupAppSwitch(binding.switchSlack, SlackMaskStrategy.SLACK_PACKAGE)
-        setupAppSwitch(binding.switchDiscord, DiscordMaskStrategy.DISCORD_PACKAGE)
-        setupAppSwitch(binding.switchWhatsApp, WhatsAppMaskStrategy.WHATSAPP_PACKAGE)
-        setupAppSwitch(binding.switchLine, LineMaskStrategy.LINE_PACKAGE)
+        // Apps to Mask preset toggles (installed or explicitly enabled only)
+        setupPresetApps()
 
         // Open SelectAppsActivity to let the user pick additional apps to mask
         binding.btnAddCustomApps.setOnClickListener {
@@ -302,13 +300,70 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     /**
+     * Builds the preset rows from [PresetApps]. A row is shown only when the
+     * app is installed (in any profile) or the user has explicitly switched
+     * it on, so Settings is not filled with switches for apps the user does
+     * not have — while an explicitly enabled preset can always be turned
+     * back off even after the app is uninstalled.
+     */
+    private fun setupPresetApps() {
+        val container = binding.presetAppsContainer
+        container.removeAllViews()
+        for (preset in PresetApps.all) {
+            val isInstalled = isPresetInstalled(preset.packageName)
+            val isExplicitlyEnabled = prefsRepository.isAppExplicitlyEnabled(preset.packageName)
+            if (!PresetApps.shouldShow(isInstalled, isExplicitlyEnabled)) continue
+
+            val row = ItemPresetAppBinding.inflate(layoutInflater, container, false)
+            row.tvPresetLabel.setText(preset.labelRes)
+            row.switchPreset.id = View.generateViewId()
+            row.tvPresetLabel.labelFor = row.switchPreset.id
+            row.switchPreset.contentDescription = getString(preset.labelRes)
+            setupAppSwitch(row.switchPreset, preset.packageName) { isChecked ->
+                // Turning off an uninstalled preset removes its reason to show.
+                if (!isInstalled && !isChecked) row.root.visibility = View.GONE
+            }
+            container.addView(row.root)
+        }
+    }
+
+    /**
+     * Whether [packageName] is installed in the personal profile or any
+     * managed/work profile. PackageManager alone cannot see work-profile-only
+     * apps from the personal profile, so LauncherApps is consulted per
+     * profile as well (the same enumeration SelectAppsActivity uses).
+     */
+    private fun isPresetInstalled(packageName: String): Boolean {
+        try {
+            packageManager.getApplicationInfo(packageName, 0)
+            return true
+        } catch (_: PackageManager.NameNotFoundException) {
+            // Not in the personal profile; check other profiles below.
+        }
+        val launcherApps = getSystemService(LauncherApps::class.java) ?: return false
+        val profiles = getSystemService(UserManager::class.java)?.userProfiles ?: return false
+        return profiles.any { profile ->
+            try {
+                launcherApps.getActivityList(packageName, profile).isNotEmpty()
+            } catch (_: SecurityException) {
+                false
+            }
+        }
+    }
+
+    /**
      * Initialises a per-app masking switch: sets the current saved state and
      * persists any change the user makes.
      */
-    private fun setupAppSwitch(switch: SwitchMaterial, packageName: String) {
+    private fun setupAppSwitch(
+        switch: SwitchMaterial,
+        packageName: String,
+        onChanged: ((Boolean) -> Unit)? = null,
+    ) {
         switch.isChecked = prefsRepository.isAppEnabled(packageName)
         switch.setOnCheckedChangeListener { _, isChecked ->
             prefsRepository.setAppEnabled(packageName, isChecked)
+            onChanged?.invoke(isChecked)
         }
     }
 
