@@ -7,8 +7,13 @@ package com.rtneg.kyuubimask
 
 import com.rtneg.kyuubimask.strategy.AbstractMaskStrategy
 import com.rtneg.kyuubimask.strategy.DiscordMaskStrategy
+import com.rtneg.kyuubimask.strategy.KakaoTalkMaskStrategy
 import com.rtneg.kyuubimask.strategy.LineMaskStrategy
+import com.rtneg.kyuubimask.strategy.MessengerMaskStrategy
+import com.rtneg.kyuubimask.strategy.SignalMaskStrategy
 import com.rtneg.kyuubimask.strategy.SlackMaskStrategy
+import com.rtneg.kyuubimask.strategy.TelegramMaskStrategy
+import com.rtneg.kyuubimask.strategy.WeChatMaskStrategy
 import com.rtneg.kyuubimask.strategy.WhatsAppMaskStrategy
 import org.junit.Test
 import kotlin.test.assertFalse
@@ -107,10 +112,20 @@ class NotificationMaskStrategyTest {
     }
 
     @Test
+    fun `new preset strategies handle only their own packages`() {
+        assertTrue(TelegramMaskStrategy().canHandle("org.telegram.messenger"))
+        assertTrue(MessengerMaskStrategy().canHandle("com.facebook.orca"))
+        assertTrue(KakaoTalkMaskStrategy().canHandle("com.kakao.talk"))
+        assertTrue(SignalMaskStrategy().canHandle("org.thoughtcrime.securesms"))
+        assertTrue(WeChatMaskStrategy().canHandle("com.tencent.mm"))
+        assertFalse(TelegramMaskStrategy().canHandle("com.facebook.orca"))
+        assertTrue(NotificationMaskStrategyRegistry.findStrategy("org.telegram.messenger") is TelegramMaskStrategy)
+        assertTrue(NotificationMaskStrategyRegistry.findStrategy("com.tencent.mm") is WeChatMaskStrategy)
+    }
+
+    @Test
     fun `registry returns null for unknown packages`() {
         assertNull(NotificationMaskStrategyRegistry.findStrategy("com.slack")) // lowercase must not match
-        assertNull(NotificationMaskStrategyRegistry.findStrategy("org.telegram.messenger"))
-        assertNull(NotificationMaskStrategyRegistry.findStrategy("org.thoughtcrime.securesms"))
         assertNull(NotificationMaskStrategyRegistry.findStrategy("com.google.android.gm"))
         assertNull(NotificationMaskStrategyRegistry.findStrategy("com.unknown.app"))
     }
@@ -128,6 +143,11 @@ class NotificationMaskStrategyTest {
         kotlin.test.assertEquals("com.discord", DiscordMaskStrategy.DISCORD_PACKAGE)
         kotlin.test.assertEquals("com.whatsapp", WhatsAppMaskStrategy.WHATSAPP_PACKAGE)
         kotlin.test.assertEquals("jp.naver.line.android", LineMaskStrategy.LINE_PACKAGE)
+        kotlin.test.assertEquals("org.telegram.messenger", TelegramMaskStrategy.TELEGRAM_PACKAGE)
+        kotlin.test.assertEquals("com.facebook.orca", MessengerMaskStrategy.MESSENGER_PACKAGE)
+        kotlin.test.assertEquals("com.kakao.talk", KakaoTalkMaskStrategy.KAKAOTALK_PACKAGE)
+        kotlin.test.assertEquals("org.thoughtcrime.securesms", SignalMaskStrategy.SIGNAL_PACKAGE)
+        kotlin.test.assertEquals("com.tencent.mm", WeChatMaskStrategy.WECHAT_PACKAGE)
     }
 
     // --- Edge case tests ---
@@ -138,7 +158,12 @@ class NotificationMaskStrategyTest {
             SlackMaskStrategy(),
             DiscordMaskStrategy(),
             WhatsAppMaskStrategy(),
-            LineMaskStrategy()
+            LineMaskStrategy(),
+            TelegramMaskStrategy(),
+            MessengerMaskStrategy(),
+            KakaoTalkMaskStrategy(),
+            SignalMaskStrategy(),
+            WeChatMaskStrategy()
         )
         strategies.forEach { strategy ->
             assertFalse(strategy.canHandle(""), "${strategy::class.simpleName} should return false for empty string")

@@ -8,8 +8,13 @@ package com.rtneg.kyuubimask
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import com.rtneg.kyuubimask.strategy.DiscordMaskStrategy
+import com.rtneg.kyuubimask.strategy.KakaoTalkMaskStrategy
 import com.rtneg.kyuubimask.strategy.LineMaskStrategy
+import com.rtneg.kyuubimask.strategy.MessengerMaskStrategy
+import com.rtneg.kyuubimask.strategy.SignalMaskStrategy
 import com.rtneg.kyuubimask.strategy.SlackMaskStrategy
+import com.rtneg.kyuubimask.strategy.TelegramMaskStrategy
+import com.rtneg.kyuubimask.strategy.WeChatMaskStrategy
 import com.rtneg.kyuubimask.strategy.WhatsAppMaskStrategy
 import org.junit.After
 import org.junit.Before
@@ -68,7 +73,12 @@ class NotificationMaskStrategyRegistryTest {
             SlackMaskStrategy.SLACK_PACKAGE to SlackMaskStrategy::class,
             DiscordMaskStrategy.DISCORD_PACKAGE to DiscordMaskStrategy::class,
             WhatsAppMaskStrategy.WHATSAPP_PACKAGE to WhatsAppMaskStrategy::class,
-            LineMaskStrategy.LINE_PACKAGE to LineMaskStrategy::class
+            LineMaskStrategy.LINE_PACKAGE to LineMaskStrategy::class,
+            TelegramMaskStrategy.TELEGRAM_PACKAGE to TelegramMaskStrategy::class,
+            MessengerMaskStrategy.MESSENGER_PACKAGE to MessengerMaskStrategy::class,
+            KakaoTalkMaskStrategy.KAKAOTALK_PACKAGE to KakaoTalkMaskStrategy::class,
+            SignalMaskStrategy.SIGNAL_PACKAGE to SignalMaskStrategy::class,
+            WeChatMaskStrategy.WECHAT_PACKAGE to WeChatMaskStrategy::class
         )
 
         strategiesToTest.forEach { (pkg, clazz) ->

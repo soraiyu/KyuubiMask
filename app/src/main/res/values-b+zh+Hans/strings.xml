@@ -21,11 +21,16 @@
     <string name="label_app_discord">Discord</string>
     <string name="label_app_whatsapp">WhatsApp</string>
     <string name="label_app_line">LINE</string>
+    <string name="label_app_telegram">Telegram</string>
+    <string name="label_app_messenger">Messenger</string>
+    <string name="label_app_kakaotalk">KakaoTalk</string>
+    <string name="label_app_signal">Signal</string>
+    <string name="label_app_wechat">WeChat</string>
     <string name="btn_add_custom_apps">添加自定义应用…</string>
 
     <!-- Select Apps screen -->
     <string name="label_select_apps_title">选择要遮罩的应用</string>
-    <string name="label_select_apps_hint">勾选您希望隐藏通知的应用</string>
+    <string name="label_select_apps_hint">勾选您希望隐藏通知的其他应用。内置预设应用在设置中管理。</string>
     <string name="label_work_profile">工作</string>
     <string name="chip_work_only">仅工作</string>
 

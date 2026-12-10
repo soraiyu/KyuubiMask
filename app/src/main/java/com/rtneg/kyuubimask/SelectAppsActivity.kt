@@ -25,10 +25,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.rtneg.kyuubimask.data.PreferencesRepository
-import com.rtneg.kyuubimask.strategy.DiscordMaskStrategy
-import com.rtneg.kyuubimask.strategy.LineMaskStrategy
-import com.rtneg.kyuubimask.strategy.SlackMaskStrategy
-import com.rtneg.kyuubimask.strategy.WhatsAppMaskStrategy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -36,7 +32,7 @@ import kotlinx.coroutines.withContext
 /**
  * SelectAppsActivity – lets the user choose any installed app for notification masking.
  *
- * Built-in apps (Slack, Discord, WhatsApp, LINE) are excluded from this list because they
+ * Built-in preset apps (see PresetApps) are excluded from this list because they
  * already have dedicated toggles in SettingsActivity. All other launcher-visible apps are
  * shown here so the user can add them to the mask list. This makes KyuubiMask a general-purpose
  * notification masker, not limited to specific proprietary services.
@@ -50,13 +46,8 @@ class SelectAppsActivity : AppCompatActivity() {
 
     private lateinit var prefsRepository: PreferencesRepository
 
-    // Package names already handled by dedicated built-in toggles
-    private val builtInPackages = setOf(
-        SlackMaskStrategy.SLACK_PACKAGE,
-        DiscordMaskStrategy.DISCORD_PACKAGE,
-        WhatsAppMaskStrategy.WHATSAPP_PACKAGE,
-        LineMaskStrategy.LINE_PACKAGE,
-    )
+    // Package names already handled by dedicated built-in preset toggles
+    private val builtInPackages = PresetApps.packages
 
     data class AppItem(
         val label: String,

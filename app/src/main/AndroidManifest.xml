@@ -13,6 +13,11 @@
         <package android:name="com.discord" />
         <package android:name="com.whatsapp" />
         <package android:name="jp.naver.line.android" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="com.facebook.orca" />
+        <package android:name="com.kakao.talk" />
+        <package android:name="org.thoughtcrime.securesms" />
+        <package android:name="com.tencent.mm" />
         <!-- Allow enumerating all launcher-visible apps for the custom app selector -->
         <intent>
             <action android:name="android.intent.action.MAIN" />

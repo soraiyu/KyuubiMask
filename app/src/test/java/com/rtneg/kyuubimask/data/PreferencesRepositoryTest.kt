@@ -109,6 +109,20 @@ class PreferencesRepositoryTest {
     }
 
     @Test
+    fun `explicitly enabled is false for default and true only after switching on`() {
+        val pkg = "org.telegram.messenger"
+        // Default-on must not count as explicit, or every uninstalled preset would show.
+        assertTrue(repository.isAppEnabled(pkg))
+        assertFalse(repository.isAppExplicitlyEnabled(pkg))
+
+        repository.setAppEnabled(pkg, false)
+        assertFalse(repository.isAppExplicitlyEnabled(pkg))
+
+        repository.setAppEnabled(pkg, true)
+        assertTrue(repository.isAppExplicitlyEnabled(pkg))
+    }
+
+    @Test
     fun `can set and get app enabled state`() {
         repository.setAppEnabled(DiscordMaskStrategy.DISCORD_PACKAGE, false)
         assertFalse(repository.isAppEnabled(DiscordMaskStrategy.DISCORD_PACKAGE))

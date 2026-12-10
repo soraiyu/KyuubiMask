@@ -27,7 +27,7 @@ KyuubiMask protects your privacy in everyday situations—on trains, at work, ar
 - 📸 **Prevents Screenshot Leaks** - Masked notifications won't expose sensitive data in screenshots
 - 🦊 **Smart Notification Masking** - Replace sensitive content with generic text automatically
 - 🚀 **Always-On Optimization** - Reduced memory usage, resistant to being killed by Android OS
-- 🎯 **Most Apps Supported** - Works with most installed apps; Slack, Discord, WhatsApp, and LINE available as presets
+- 🎯 **Most Apps Supported** - Works with most installed apps; Slack, Discord, WhatsApp, LINE, Telegram, Messenger, KakaoTalk, Signal, and WeChat available as presets
 - 🌍 **F-Droid Ready** - Open source, no tracking
 - ⚡ **Lightweight** - Minimal memory footprint and battery impact
 - 🔋 **Battery Efficient** - Optimized for continuous background operation
@@ -44,6 +44,11 @@ KyuubiMask works with **most installed apps**. Use the "Add custom apps…" butt
 - Discord
 - WhatsApp
 - LINE
+- Telegram
+- Messenger
+- KakaoTalk
+- Signal
+- WeChat
 
 ### Privacy Statement
 
@@ -189,7 +194,7 @@ KyuubiMaskは、電車の中、職場、家族や友人の近く、カフェな�
 - 📸 **スクリーンショット漏洩防止** - マスクされた通知は画面キャプチャでも安全
 - 🦊 **スマート通知マスキング** - 機密情報を自動的に一般的なテキストに置き換え
 - 🚀 **常時起動最適化** - メモリ使用量を削減し、終了されにくい設計
-- 🎯 **ほとんどのアプリに対応** - ほとんどのインストール済みアプリに対応。Slack・Discord・WhatsApp・LINEはプリセットとして利用可能
+- 🎯 **ほとんどのアプリに対応** - ほとんどのインストール済みアプリに対応。Slack・Discord・WhatsApp・LINE・Telegram・Messenger・KakaoTalk・Signal・WeChatはプリセットとして利用可能
 - 🌍 **F-Droid準拠** - オープンソース、トラッキングなし
 - ⚡ **軽量** - 最小限のメモリフットプリントとバッテリー影響
 - 🔋 **バッテリー効率** - 継続的なバックグラウンド動作に最適化
@@ -206,6 +211,11 @@ KyuubiMaskは**ほとんどのインストール済みアプリ**に対応して
 - Discord
 - WhatsApp
 - LINE
+- Telegram
+- Messenger
+- KakaoTalk
+- Signal
+- WeChat
 
 ### プライバシーステートメント
 

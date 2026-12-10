@@ -123,6 +123,18 @@ class PreferencesRepository(context: Context) {
     }
 
     /**
+     * Returns true only when the user has explicitly switched masking on for
+     * the given package (a stored true value). Unlike [isAppEnabled], the
+     * default-on state of a package the user never touched returns false.
+     * Settings uses this to keep an explicitly enabled preset visible (so it
+     * can be turned off) even while the app itself is not installed.
+     */
+    fun isAppExplicitlyEnabled(packageName: String): Boolean {
+        val key = KEY_APP_ENABLED_PREFIX + packageName
+        return preferences.contains(key) && preferences.getBoolean(key, false)
+    }
+
+    /**
      * App theme mode, stored as an AppCompatDelegate MODE_NIGHT_* value.
      * Defaults to MODE_NIGHT_FOLLOW_SYSTEM (-1) so the app follows the system setting.
      * Applied at startup in KyuubiMaskApp and immediately when changed in Settings.
