@@ -1,6 +1,6 @@
-KyuubiMask is designed to keep your notification content away from prying eyes. It replaces notification text as quickly as possible, making it much harder for others to read what you received—even if they're looking right at your screen. Notification content is never displayed or saved by this app.
+KyuubiMask masks notification content so people nearby cannot read it over your shoulder—on the train, at your desk, or around family and friends. It replaces the content with “New notification” as quickly as possible, making it much harder for others to read what you received. Notification content is never displayed or saved by this app.
 
-KyuubiMask is a privacy-first notification masking tool that protects your sensitive information in everyday moments—on the train, at your desk, around family and friends—and whenever your screen is visible to others, such as during screen sharing or presentations.
+It also helps whenever your screen is visible to others, such as during screen sharing or presentations.
 
 🔒 PRIVACY FIRST
 • No internet permission - works completely offline
@@ -10,7 +10,7 @@ KyuubiMask is a privacy-first notification masking tool that protects your sensi
 • Open source with MIT license
 
 ✨ FEATURES
-• Masks notifications from any app you choose with generic text
+• Masks notifications from any app you choose, replacing the content with “New notification”
 • Tapping a masked notification opens the original app directly, without revealing any content
 • Built-in presets for Slack, Discord, WhatsApp, LINE, Telegram, Messenger, KakaoTalk, Signal, and WeChat
 • Per-app toggle to choose which apps to mask
@@ -32,7 +32,7 @@ KyuubiMask works with any installed app — select additional targets via the "A
 • Working in public spaces
 
 💡 HOW IT WORKS
-When enabled, KyuubiMask replaces notification content from supported apps with generic text like "New notification", hiding sensitive information while still allowing you to see that you received a notification.
+When enabled, KyuubiMask replaces notification content from supported apps with “New notification”, hiding sensitive information while still allowing you to see that you received a notification.
 
 📖 WANT TO CHECK A NOTIFICATION LATER?
 This app never saves notification content. If you want to review what you received, on supported devices (Android 11+), you can use Android's built-in Notification History if available and enabled (Settings → Notifications → Notification History).

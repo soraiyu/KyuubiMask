@@ -15,7 +15,7 @@
 
 **KyuubiMask is designed to keep your notification content away from prying eyes. It replaces notification text as quickly as possible, making it much harder for others to read what you receive—even if they're looking at your screen.** Notification content is never displayed or saved by this app.
 
-KyuubiMask protects your privacy in everyday situations—on trains, at work, around family and friends, or in cafes. It prevents sensitive notification content from being exposed when someone looks over your shoulder, appears on your lock screen, or gets captured in screenshots. Tapping a masked notification opens the original app directly, without revealing any content. Whether you're commuting, working in an office, or relaxing at home, KyuubiMask ensures your private messages stay private.
+KyuubiMask protects your privacy in everyday situations—on trains, at work, around family and friends, or in cafes. It prevents sensitive notification content from being exposed when someone looks over your shoulder, appears on your lock screen, or gets captured in screenshots. Tapping a masked notification opens the original app directly, without revealing any content. Whether you're commuting, working in an office, or relaxing at home, KyuubiMask ensures your private messages stay private. It also helps during screen sharing or presentations, when your screen is visible to others.
 
 > **Note**: This project includes AI-generated code to accelerate development while maintaining code quality and security standards.
 
@@ -25,7 +25,7 @@ KyuubiMask protects your privacy in everyday situations—on trains, at work, ar
 - 👀 **Shoulder Surfing Protection** - Prevents others from seeing notification content over your shoulder
 - 📱 **Lock Screen Privacy** - Hides sensitive information even when your phone is locked
 - 📸 **Prevents Screenshot Leaks** - Masked notifications won't expose sensitive data in screenshots
-- 🦊 **Smart Notification Masking** - Replace sensitive content with generic text automatically
+- 🦊 **Smart Notification Masking** - Replace sensitive content with “New notification” automatically
 - 🚀 **Always-On Optimization** - Reduced memory usage, resistant to being killed by Android OS
 - 🎯 **Most Apps Supported** - Works with most installed apps; Slack, Discord, WhatsApp, LINE, Telegram, Messenger, KakaoTalk, Signal, and WeChat available as presets
 - 🌍 **F-Droid Ready** - Open source, no tracking
@@ -180,9 +180,9 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## 日本語
 
-**KyuubiMaskは、通知内容を他人に読まれるリスクをできる限り減らすために設計されています。通知を受信するとすぐに内容を一般テキストへ置き換えることで、他人に画面を見られても中身が読まれにくくなります。** 通知内容はこのアプリによって一切表示・保存されません。
+**KyuubiMaskは、通知内容を他人に読まれるリスクをできる限り減らすために設計されています。通知を受信するとすぐに内容を「新しい通知」という定型文へ置き換えることで、他人に画面を見られても中身が読まれにくくなります。** 通知内容はこのアプリによって一切表示・保存されません。
 
-KyuubiMaskは、電車の中、職場、家族や友人の近く、カフェなど、日常のあらゆる場面であなたのプライバシーを守ります。肩越しに覗かれる、ロック画面にそのまま表示される、スクリーンショットに写り込むといった日常的なリスクから、機密性の高い通知内容を保護します。マスクされた通知をタップすると、内容を見せずに元のアプリが開きます。返信などの操作は、開いたアプリ内で通常どおり行えます。通勤中でも、オフィスでも、自宅でリラックスしている時でも、KyuubiMaskがあなたのプライベートメッセージをしっかり守ります。
+KyuubiMaskは、電車の中、職場、家族や友人の近く、カフェなど、日常のあらゆる場面であなたのプライバシーを守ります。肩越しに覗かれる、ロック画面にそのまま表示される、スクリーンショットに写り込むといった日常的なリスクから、機密性の高い通知内容を保護します。マスクされた通知をタップすると、内容を見せずに元のアプリが開きます。返信などの操作は、開いたアプリ内で通常どおり行えます。通勤中でも、オフィスでも、自宅でリラックスしている時でも、KyuubiMaskがあなたのプライベートメッセージをしっかり守ります。画面共有やプレゼンのように画面が他人に見える場面でも役立ちます。
 
 > **注意**: このプロジェクトには、コード品質とセキュリティ基準を維持しながら開発を加速するため、AI生成コードが含まれています。
 
@@ -192,7 +192,7 @@ KyuubiMaskは、電車の中、職場、家族や友人の近く、カフェな�
 - 👀 **肩越し覗き見防止** - 他人に通知内容を見られないように保護
 - 📱 **ロック画面プライバシー** - 画面ロック時も機密情報を隠す
 - 📸 **スクリーンショット漏洩防止** - マスクされた通知は画面キャプチャでも安全
-- 🦊 **スマート通知マスキング** - 機密情報を自動的に一般的なテキストに置き換え
+- 🦊 **スマート通知マスキング** - 機密情報を自動的に「新しい通知」という定型文に置き換え
 - 🚀 **常時起動最適化** - メモリ使用量を削減し、終了されにくい設計
 - 🎯 **ほとんどのアプリに対応** - ほとんどのインストール済みアプリに対応。Slack・Discord・WhatsApp・LINE・Telegram・Messenger・KakaoTalk・Signal・WeChatはプリセットとして利用可能
 - 🌍 **F-Droid準拠** - オープンソース、トラッキングなし
