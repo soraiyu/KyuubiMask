@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.6] - 2026-12-10
+
+### Changed
+- docs: lead with everyday shoulder-surfing prevention (#152)
+
 ## [1.8.1] - 2026-12-08
 
 ### Added
@@ -219,7 +224,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time debug log viewer
 - Complete offline operation
 
-[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.1...HEAD
+[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.6...HEAD
+[1.8.6]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.1...v1.8.6
 [1.8.1]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.15...v1.8.0
 [1.7.15]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.14...v1.7.15
