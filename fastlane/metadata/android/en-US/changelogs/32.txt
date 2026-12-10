@@ -1,0 +1,1 @@
+• fix: polish onboarding disclosure, fox visuals, and wording (#150)
