@@ -247,9 +247,11 @@ class SettingsActivity : AppCompatActivity() {
             startActivity(Intent(this, SelectAppsActivity::class.java))
         }
 
-        // Permission button
+        // Permission button — route through the same prominent disclosure as
+        // the onboarding final page before opening the system settings, so
+        // the scope of notification access is explained on this path too.
         binding.btnPermission.setOnClickListener {
-            openNotificationListenerSettings()
+            showNotificationAccessDisclosure()
         }
 
         // Post-notification permission button (visible only while that permission is missing)
@@ -540,6 +542,22 @@ class SettingsActivity : AppCompatActivity() {
                 AppCompatDelegate.setDefaultNightMode(mode)
                 dialog.dismiss()
             }
+            .show()
+    }
+
+    /**
+     * Shows the prominent notification-access disclosure (the same copy as
+     * the onboarding final page) and opens the system settings only when the
+     * user explicitly proceeds.
+     */
+    private fun showNotificationAccessDisclosure() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.onboarding_page5_title)
+            .setMessage(R.string.onboarding_page5_desc)
+            .setPositiveButton(R.string.onboarding_start) { _, _ ->
+                openNotificationListenerSettings()
+            }
+            .setNegativeButton(R.string.not_now, null)
             .show()
     }
 
