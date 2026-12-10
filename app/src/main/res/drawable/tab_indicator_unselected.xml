@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval"
-    android:alpha="0.38">
-    <solid android:color="?attr/colorControlNormal" />
-    <size android:width="8dp" android:height="8dp" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="8dp"
+        android:height="8dp"
+        android:gravity="center">
+        <shape
+            android:shape="oval"
+            android:alpha="0.38">
+            <solid android:color="?attr/colorControlNormal" />
+        </shape>
+    </item>
+</layer-list>

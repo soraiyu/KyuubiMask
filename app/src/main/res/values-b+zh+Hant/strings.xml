@@ -84,13 +84,13 @@
     <string name="onboarding_page1_title">歡迎使用！</string>
     <string name="onboarding_page1_desc">歡迎使用九尾面具！隱藏通知內容，保護您的隱私安全。</string>
     <string name="onboarding_page2_title">如何運作？</string>
-    <string name="onboarding_page2_desc">通知內容將被替換為通用文字。點擊通知可直接開啟原應用程式，無需顯示內容。</string>
+    <string name="onboarding_page2_desc">通知內容會被替換為「新通知」。點擊通知可直接開啟原應用程式，無需顯示內容。</string>
     <string name="onboarding_page3_title">隱私至上</string>
     <string name="onboarding_page3_desc">通知內容不會被儲存或顯示，有效降低他人窺視您訊息內容的風險。</string>
     <string name="onboarding_page4_title">想稍後查看？</string>
     <string name="onboarding_page4_desc">請使用 Android 的通知記錄（設定 → 通知 → 通知記錄）。</string>
     <string name="onboarding_page5_title">繼續之前 — 請務必閱讀</string>
-    <string name="onboarding_page5_desc">下一步將開啟 Android 的「通知存取」設定。在那裡啟用九尾面具後，本應用程式將能夠讀取傳送到此裝置的所有通知（包括其內容）。\n\n此存取權只有一個用途：將通知內容替換為通用文字，防止他人閱讀。\n\n• 通知內容僅在記憶體中處理，絕不會被儲存\n• 本應用程式沒有網路權限 — 無法向任何地方傳送資料\n• 您可以隨時在 Android 設定中關閉此存取權\n\n在下一個畫面的清單中找到「九尾面具」並將其開啟。出現確認對話框時，點擊「允許」即可完成。</string>
+    <string name="onboarding_page5_desc">下一步將開啟 Android 的「通知存取」設定。在那裡啟用九尾面具後，本應用程式將能夠讀取傳送到此裝置的所有通知（包括其內容）。\n\n此存取權只有一個用途：將通知內容替換為「新通知」，防止他人閱讀。\n\n• 通知內容僅在記憶體中處理，絕不會被儲存\n• 本應用程式沒有網路權限 — 無法向任何地方傳送資料\n• 您可以隨時在 Android 設定中關閉此存取權\n\n在下一個畫面的清單中找到「九尾面具」並將其開啟。出現確認對話框時，點擊「允許」即可完成。</string>
 
     <!-- Privacy Dialog (shown on first launch) -->
     <string name="privacy_dialog_title">歡迎使用九尾面具</string>

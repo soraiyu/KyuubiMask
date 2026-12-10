@@ -36,7 +36,7 @@ class OnboardingActivity : AppCompatActivity() {
             OnboardingPage(
                 titleRes = R.string.onboarding_page1_title,
                 descRes  = R.string.onboarding_page1_desc,
-                imageRes = R.drawable.ic_mask_on
+                imageRes = R.drawable.ic_onboarding_fox
             ),
             OnboardingPage(
                 titleRes = R.string.onboarding_page2_title,
@@ -56,7 +56,9 @@ class OnboardingActivity : AppCompatActivity() {
             OnboardingPage(
                 titleRes = R.string.onboarding_page5_title,
                 descRes  = R.string.onboarding_page5_desc,
-                imageRes = R.drawable.ic_mask_on
+                // Bare fox foreground (no orange disc) keeps the disclosure
+                // page visually quieter than the welcome page.
+                imageRes = R.drawable.ic_launcher_foreground
             )
         )
     }

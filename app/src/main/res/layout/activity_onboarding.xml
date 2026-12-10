@@ -31,7 +31,7 @@
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabIndicator"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="32dp"
         android:layout_marginBottom="8dp"
         app:tabBackground="@drawable/tab_indicator_selector"
         app:tabGravity="center"
