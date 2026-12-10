@@ -1,0 +1,1 @@
+• feat: expand masking presets and hide uninstalled preset rows (#151)
