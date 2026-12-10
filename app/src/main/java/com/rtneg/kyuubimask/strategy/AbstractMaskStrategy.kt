@@ -72,6 +72,27 @@ abstract class AbstractMaskStrategy : NotificationMaskStrategy {
             return false
         }
 
+        // Check POST_NOTIFICATIONS permission on Android 13+ BEFORE touching
+        // the original notification. Without this permission the masked
+        // replacement cannot be posted, so cancelling the original (as this
+        // method previously did) made the notification disappear entirely —
+        // the user lost the notification instead of just seeing it unmasked.
+        // Leave the original untouched until the permission is granted; the
+        // settings screen surfaces this state and offers the grant flow.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ActivityCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS,
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                if (BuildConfig.DEBUG) {
+                    Log.w(TAG, "POST_NOTIFICATIONS permission not granted – leaving original notification untouched")
+                    DebugLogRepository.add("SKIP: POST_NOTIFICATIONS not granted")
+                }
+                return false
+            }
+        }
+
         // Group summary notifications (e.g. WhatsApp posts one alongside each
         // message) must not get their own masked notification, or a single
         // message ends up appearing twice (#126). Cancel the original so no
@@ -86,28 +107,11 @@ abstract class AbstractMaskStrategy : NotificationMaskStrategy {
             return true
         }
 
-        // Cancel the original notification first, before the permission check.
-        // This ensures the original content is always hidden even when POST_NOTIFICATIONS
-        // permission has not been granted (Android 13+).
+        // Cancel the original notification; the masked replacement is posted below.
         listenerService.cancelNotification(sbn.key)
         if (BuildConfig.DEBUG) {
             Log.d(TAG, "Cancelled original notification from $packageName")
             DebugLogRepository.add("Cancelled: $packageName")
-        }
-
-        // Check POST_NOTIFICATIONS permission on Android 13+
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ActivityCompat.checkSelfPermission(
-                    context,
-                    Manifest.permission.POST_NOTIFICATIONS,
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                if (BuildConfig.DEBUG) {
-                    Log.w(TAG, "POST_NOTIFICATIONS permission not granted – masked notification not posted")
-                    DebugLogRepository.add("ERROR: POST_NOTIFICATIONS not granted")
-                }
-                return false
-            }
         }
 
         // Get the app name; fall back to a name derived from the package name on failure.

@@ -80,6 +80,7 @@
     <string name="onboarding_skip">Skip</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_start">Open Settings</string>
+    <string name="not_now">Not now</string>
     <string name="onboarding_page1_title">Welcome!</string>
     <string name="onboarding_page1_desc">Welcome to KyuubiMask! Hide notification content to protect your privacy.</string>
     <string name="onboarding_page2_title">How does it work?</string>
@@ -88,8 +89,8 @@
     <string name="onboarding_page3_desc">Notification content is never stored or displayed. In practice, this greatly reduces the risk of others reading your messages.</string>
     <string name="onboarding_page4_title">Want to review later?</string>
     <string name="onboarding_page4_desc">Use Android\'s notification history (Settings → Notifications → Notification history).</string>
-    <string name="onboarding_page5_title">Let\'s start!</string>
-    <string name="onboarding_page5_desc">One last step! On the next screen, find \"KyuubiMask\" in the list and turn it on. A confirmation dialog will appear — tap \"Allow\" to finish.</string>
+    <string name="onboarding_page5_title">Before you continue — please read</string>
+    <string name="onboarding_page5_desc">The next step opens Android\'s Notification Access settings. If you enable KyuubiMask there, this app will be able to read all notifications posted on this device, including their content.\n\nKyuubiMask uses this access for one purpose only: to replace notification content with generic text so others cannot read it.\n\n• Notification content is processed in memory only and is never stored\n• This app has no internet permission — nothing can be sent anywhere\n• You can turn access off at any time in Android settings\n\nOn the next screen, find \"KyuubiMask\" in the list and turn it on. A confirmation dialog will appear — tap \"Allow\" to finish.</string>
 
     <!-- Privacy Dialog (shown on first launch) -->
     <string name="privacy_dialog_title">Welcome to KyuubiMask</string>
