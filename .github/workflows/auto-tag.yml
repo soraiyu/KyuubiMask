@@ -12,6 +12,15 @@ on:
         description: 'Base branch to release from (leave empty to use the repository default branch)'
         required: false
         default: ''
+      bump:
+        description: 'Version bump kind for the release PR (escalates the open release PR if higher)'
+        required: false
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
 
 concurrency:
   # Serialize release runs on the same base branch to prevent version/tag races
@@ -190,6 +199,7 @@ jobs:
       id: get_version
       env:
         PR_LABELS: ${{ github.event_name == 'pull_request' && join(github.event.pull_request.labels.*.name, ',') || '' }}
+        DISPATCH_BUMP: ${{ github.event_name == 'workflow_dispatch' && inputs.bump || '' }}
         EXISTING_NUMBER: ${{ steps.detect.outputs.existing_number }}
         EXISTING_VERSION: ${{ steps.detect.outputs.existing_version }}
         EXISTING_BRANCH: ${{ steps.detect.outputs.existing_branch }}
@@ -228,15 +238,19 @@ jobs:
 
           # Decide the bump kind from the merged PR's labels:
           #   'bump: major' -> major + 1, 'bump: minor' -> minor + 1,
-          #   otherwise (including workflow_dispatch, which has no PR) -> patch + 1.
-          # A missing label therefore always falls back to the historical patch bump.
+          #   otherwise -> patch + 1. A missing label therefore always falls
+          # back to the historical patch bump. Manual runs have no PR, so
+          # they take the bump kind from the workflow_dispatch input.
           BUMP="patch"
           LABELS_NOSPACE=$(echo "${PR_LABELS:-}" | tr -d ' ')
           case ",$LABELS_NOSPACE," in
             *",bump:major,"*) BUMP="major" ;;
             *",bump:minor,"*) BUMP="minor" ;;
           esac
-          echo "🏷️  Bump kind: $BUMP (PR labels: ${PR_LABELS:-none})"
+          case "${DISPATCH_BUMP:-}" in
+            major|minor) BUMP="$DISPATCH_BUMP" ;;
+          esac
+          echo "🏷️  Bump kind: $BUMP (PR labels: ${PR_LABELS:-none}, dispatch bump: ${DISPATCH_BUMP:-none})"
 
           # Compute the version this merge requests, from the latest tag.
           IFS='.' read -ra PARTS <<< "$BASE_VERSION"

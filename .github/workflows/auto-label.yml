@@ -44,6 +44,20 @@ jobs:
         REPO: ${{ github.repository }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
       run: |
+        # A bump: label means the author explicitly wants this PR to drive a
+        # release (e.g. escalate the open release PR to a minor version), so
+        # never mark it skip-release — even if it only touches docs. Without
+        # this guard, a later push (synchronize) re-applies skip-release and
+        # silently cancels the intended bump.
+        PR_LABELS=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json labels -q '.labels[].name' | tr -d ' ' | paste -sd, -)
+        case ",$PR_LABELS," in
+          *",bump:minor,"*|*",bump:major,"*)
+            echo "🏷️  bump label present ($PR_LABELS) — ensuring skip-release is absent"
+            gh pr edit "$PR_NUMBER" --repo "$REPO" --remove-label "skip-release" || \
+              echo "ℹ️  skip-release label was not present (nothing to remove)"
+            exit 0
+            ;;
+        esac
         # Fetch all changed files via paginated API calls
         CHANGED_FILES=""
         PAGE=1
