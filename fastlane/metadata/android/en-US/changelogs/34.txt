@@ -1,0 +1,8 @@
+• feat: expand masking presets and hide uninstalled preset rows (#151)
+• fix: polish onboarding disclosure, fox visuals, and wording (#150)
+• fix: do not swallow notifications when POST_NOTIFICATIONS is missing; add prominent notification-access disclosure (#146)
+• CI: bump kind on manual runs + protect bump-labelled PRs from skip-release (#158)
+• docs: document four-locale string parity rule (#157)
+• CI: coalesce release PRs into a single always-current release PR (#156)
+• docs: lead with everyday shoulder-surfing prevention (#152)
+• chore: unify masking on/off state labels across settings, QS tile and toggle strings (#147)
