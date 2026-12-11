@@ -1,0 +1,1 @@
+• Added search to the app selection screen. Filter apps by name or package name.
