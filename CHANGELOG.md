@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-11
+
+### Added
+- feat: expand masking presets and hide uninstalled preset rows (#151)
+### Fixed
+- fix: polish onboarding disclosure, fox visuals, and wording (#150)
+- fix: do not swallow notifications when POST_NOTIFICATIONS is missing; add prominent notification-access disclosure (#146)
+### Changed
+- CI: bump kind on manual runs + protect bump-labelled PRs from skip-release (#158)
+- docs: document four-locale string parity rule (#157)
+- CI: coalesce release PRs into a single always-current release PR (#156)
+- docs: lead with everyday shoulder-surfing prevention (#152)
+- chore: unify masking on/off state labels across settings, QS tile and toggle strings (#147)
+
 ## [1.8.1] - 2026-12-08
 
 ### Added
@@ -219,7 +233,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time debug log viewer
 - Complete offline operation
 
-[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.1...HEAD
+[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.15...v1.8.0
 [1.7.15]: https://github.com/soraiyu/KyuubiMask/compare/v1.7.14...v1.7.15
