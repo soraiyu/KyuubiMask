@@ -33,6 +33,8 @@
     <string name="label_select_apps_hint">Check any other app you want to mask notifications from. Built-in preset apps are managed from Settings.</string>
     <string name="label_work_profile">Work</string>
     <string name="chip_work_only">Work only</string>
+    <string name="search_apps_hint">Search apps</string>
+    <string name="label_no_apps_found">No apps match your search.</string>
     
     <!-- Notification Settings -->
     <string name="label_notification_settings">Notification Settings</string>

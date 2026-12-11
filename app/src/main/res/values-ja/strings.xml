@@ -33,6 +33,8 @@
     <string name="label_select_apps_hint">マスクしたいその他のアプリにチェックを入れてください。ビルトインプリセットのアプリは設定画面で管理します。</string>
     <string name="label_work_profile">仕事用</string>
     <string name="chip_work_only">仕事用のみ</string>
+    <string name="search_apps_hint">アプリを検索</string>
+    <string name="label_no_apps_found">一致するアプリがありません</string>
 
     <!-- Notification Settings -->
     <string name="label_notification_settings">通知設定</string>

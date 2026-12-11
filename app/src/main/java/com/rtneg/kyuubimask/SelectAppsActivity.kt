@@ -11,6 +11,8 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Process
 import android.os.UserManager
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -24,6 +26,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
+import com.google.android.material.textfield.TextInputEditText
 import com.rtneg.kyuubimask.data.PreferencesRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -81,17 +84,40 @@ class SelectAppsActivity : AppCompatActivity() {
 
         val chipGroupFilters = findViewById<ChipGroup>(R.id.chipGroupFilters)
         val chipWorkOnly = findViewById<Chip>(R.id.chipWorkOnly)
+        val editTextSearch = findViewById<TextInputEditText>(R.id.editTextSearchApps)
+        val textViewNoAppsFound = findViewById<TextView>(R.id.textViewNoAppsFound)
+
+        // The adapter is created once the app list has loaded; until then the search
+        // field simply holds the query, which is applied when the adapter appears.
+        var adapter: AppListAdapter? = null
+        editTextSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                adapter?.searchQuery = s?.toString().orEmpty()
+            }
+        })
 
         lifecycleScope.launch {
             val items = loadAppItems()
-            val adapter = AppListAdapter(items, getString(R.string.label_work_profile)) { item, checked ->
+            val appListAdapter = AppListAdapter(
+                items,
+                getString(R.string.label_work_profile),
+                onDisplayCountChanged = { count ->
+                    val isEmpty = count == 0
+                    textViewNoAppsFound.visibility = if (isEmpty) View.VISIBLE else View.GONE
+                    recyclerView.visibility = if (isEmpty) View.GONE else View.VISIBLE
+                },
+            ) { item, checked ->
                 if (checked) {
                     prefsRepository.addUserSelectedPackage(item.storageKey)
                 } else {
                     prefsRepository.removeUserSelectedPackage(item.storageKey)
                 }
             }
-            recyclerView.adapter = adapter
+            adapter = appListAdapter
+            recyclerView.adapter = appListAdapter
+            appListAdapter.searchQuery = editTextSearch.text?.toString().orEmpty()
 
             // Show the filter chip group only when work-profile apps are present
             if (items.any { it.isWorkProfile }) {
@@ -99,7 +125,7 @@ class SelectAppsActivity : AppCompatActivity() {
             }
 
             chipWorkOnly.setOnCheckedChangeListener { _, isChecked ->
-                adapter.filterWorkOnly = isChecked
+                appListAdapter.filterWorkOnly = isChecked
             }
         }
     }
@@ -244,6 +270,7 @@ class SelectAppsActivity : AppCompatActivity() {
     private class AppListAdapter(
         items: List<AppItem>,
         private val workProfileLabel: String,
+        private val onDisplayCountChanged: (Int) -> Unit,
         private val onToggle: (AppItem, Boolean) -> Unit,
     ) : ListAdapter<AppItem, AppListAdapter.ViewHolder>(AppItemDiffCallback()) {
 
@@ -253,6 +280,16 @@ class SelectAppsActivity : AppCompatActivity() {
 
         /** When true, only work-profile apps are shown. */
         var filterWorkOnly: Boolean = false
+            set(value) {
+                field = value
+                refreshDisplayList()
+            }
+
+        /**
+         * Free-text search query. When non-blank, only apps whose label or package
+         * name contains it (case-insensitive) are shown. Combines with [filterWorkOnly].
+         */
+        var searchQuery: String = ""
             set(value) {
                 field = value
                 refreshDisplayList()
@@ -278,14 +315,24 @@ class SelectAppsActivity : AppCompatActivity() {
         }
 
         private fun computeDisplayList(): List<AppItem> {
-            val source = if (filterWorkOnly) allItems.filter { it.isWorkProfile } else allItems
+            var source = if (filterWorkOnly) allItems.filter { it.isWorkProfile } else allItems
+            val query = searchQuery.trim()
+            if (query.isNotEmpty()) {
+                source = source.filter {
+                    it.label.contains(query, ignoreCase = true) ||
+                        it.packageName.contains(query, ignoreCase = true)
+                }
+            }
             return source.sortedWith(
                 compareByDescending<AppItem> { it.storageKey in selectedKeys }.thenBy { it.label }
             )
         }
 
         private fun refreshDisplayList() {
-            submitList(computeDisplayList())
+            val displayList = computeDisplayList()
+            submitList(displayList) {
+                onDisplayCountChanged(displayList.size)
+            }
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder =
