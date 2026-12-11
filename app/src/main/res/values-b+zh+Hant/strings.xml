@@ -33,6 +33,8 @@
     <string name="label_select_apps_hint">勾選您希望隱藏通知的其他應用程式。內建預設應用程式在設定中管理。</string>
     <string name="label_work_profile">工作</string>
     <string name="chip_work_only">僅工作</string>
+    <string name="search_apps_hint">搜尋應用程式</string>
+    <string name="label_no_apps_found">沒有符合的應用程式。</string>
 
     <!-- Notification Settings -->
     <string name="label_notification_settings">通知設定</string>
