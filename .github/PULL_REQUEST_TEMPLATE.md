@@ -14,4 +14,4 @@
 
 - [ ] コードが既存のスタイルに沿っている / Code follows existing style
 - [ ] テストを追加・更新した（必要な場合）/ Tests added or updated (if applicable)
-- [ ] 文字列キーを追加・変更した場合、4ロケール（en/ja/zh-Hans/zh-Hant）すべてを更新した / If string keys were added or changed, all four locales (en/ja/zh-Hans/zh-Hant) were updated
+- [ ] 文字列キーを追加・変更した場合、可能な範囲で4ロケール分を用意した（難しい言語は英語のままでOK） / If string keys were added or changed, all four locales were prepared where possible (leaving English in place is fine)

@@ -67,14 +67,14 @@ KyuubiMask プロジェクトへの関心をお寄せいただき、ありがと
 #### UI文字列と多言語対応
 
 UI文字列は英語・日本語・簡体字中国語・繁体字中国語の4ロケールで管理しています。
-文字列キーを追加・変更する場合は、同じPRで以下の4ファイルすべてを更新し、キー集合が完全に一致する状態を保ってください。
+文字列キーを追加・変更する場合は、可能な範囲で以下の4ファイルすべてにキーを追加していただけると助かります（キー集合がそろっていると、表示の崩れを防げます）。
 
 - `app/src/main/res/values/strings.xml`（英語）
 - `app/src/main/res/values-ja/strings.xml`（日本語）
 - `app/src/main/res/values-b+zh+Hans/strings.xml`（簡体字中国語）
 - `app/src/main/res/values-b+zh+Hant/strings.xml`（繁体字中国語）
 
-翻訳に自信がない言語があっても、キーの追加自体は省略しないでください（訳文の改善は後からでも歓迎します）。
+翻訳が難しい言語は、英語のまま入れておいて大丈夫です。後でこちらで翻訳します。翻訳の負担が機能改善やバグ修正の妨げになる方がもったいないので、気軽にPRを出してください。
 
 #### チェンジログ
 
@@ -148,13 +148,13 @@ We welcome:
 ### UI Strings and Localization
 
 UI strings are maintained in four locales: English, Japanese, Simplified Chinese, and Traditional Chinese.
-When adding or changing a string key, update all four files in the same PR and keep their key sets identical:
+When adding or changing a string key, it helps if you can add the key to all four files (keeping the key sets identical prevents broken UI):
 
 - `app/src/main/res/values/strings.xml` (English)
 - `app/src/main/res/values-ja/strings.xml` (Japanese)
 - `app/src/main/res/values-b+zh+Hans/strings.xml` (Simplified Chinese)
 - `app/src/main/res/values-b+zh+Hant/strings.xml` (Traditional Chinese)
 
-Even if you are not confident in a translation, please do not skip adding the key (translation improvements are welcome later).
+If a language is difficult to translate, leaving the English text in place is fine — we will translate it later. We would rather receive your improvement than have translation effort get in its way, so please feel free to open a PR.
 
 For more details, see the Japanese section above (using translation tools if needed).
