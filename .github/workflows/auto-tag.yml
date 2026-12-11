@@ -177,21 +177,33 @@ jobs:
         echo "existing_code=$EXISTING_CODE" >> "$GITHUB_OUTPUT"
         echo "📍 Existing release branch versionCode: ${EXISTING_CODE:-unknown}"
 
-        # Carry over the ja changelog only if it was hand-edited, i.e. it
-        # exists on the release branch and differs from the en placeholder.
+        # Carry over hand-edited fastlane changelogs (ja and en) across the
+        # regeneration. The ja one counts as hand-edited when it exists on
+        # the release branch and differs from the en placeholder. The en
+        # one counts as hand-edited when it does not look auto-generated:
+        # generated lines are commit subjects ("• feat: ..."), while a
+        # hand-written user-facing note does not use those prefixes.
         if [ -n "$EXISTING_CODE" ]; then
           JA_PATH="fastlane/metadata/android/ja-JP/changelogs/$EXISTING_CODE.txt"
           EN_PATH="fastlane/metadata/android/en-US/changelogs/$EXISTING_CODE.txt"
+          git show "refs/remotes/origin/$EXISTING_BRANCH:$EN_PATH" \
+            > "$RUNNER_TEMP/en-changelog-old.txt" 2>/dev/null || true
           if git show "refs/remotes/origin/$EXISTING_BRANCH:$JA_PATH" \
                > "$RUNNER_TEMP/ja-changelog-carry.txt" 2>/dev/null; then
-            git show "refs/remotes/origin/$EXISTING_BRANCH:$EN_PATH" \
-              > "$RUNNER_TEMP/en-changelog-old.txt" 2>/dev/null || true
             if cmp -s "$RUNNER_TEMP/ja-changelog-carry.txt" "$RUNNER_TEMP/en-changelog-old.txt"; then
               rm -f "$RUNNER_TEMP/ja-changelog-carry.txt"
               echo "ℹ️  ja changelog is still the English placeholder — will regenerate"
             else
               echo "🇯🇵 Hand-edited ja changelog found — will carry it over"
             fi
+          fi
+          if [ -s "$RUNNER_TEMP/en-changelog-old.txt" ] && \
+             grep -qvE '^(• (feat|fix|chore|docs|ci|refactor|test|build|perf|style)(\(|:)|[[:space:]]*$)' \
+               "$RUNNER_TEMP/en-changelog-old.txt"; then
+            cp "$RUNNER_TEMP/en-changelog-old.txt" "$RUNNER_TEMP/en-changelog-carry.txt"
+            echo "🇬🇧 Hand-edited en changelog found — will carry it over"
+          else
+            echo "ℹ️  en changelog looks auto-generated — will regenerate"
           fi
         fi
 
@@ -574,7 +586,15 @@ jobs:
                     lines.append(line)
             return '\n'.join(lines) if lines else f'Version {version}'
 
-        if not os.path.exists(en_path):
+        # A hand-written en changelog carried over from the previous
+        # release branch wins over the auto-generated commit list. Note it
+        # may not mention commits merged since it was written — review
+        # before merging.
+        en_carry_path = os.path.join(os.environ.get('RUNNER_TEMP', ''), 'en-changelog-carry.txt')
+        if os.path.exists(en_carry_path):
+            shutil.copyfile(en_carry_path, en_path)
+            print(f'🇬🇧 Restored hand-edited {en_path} from the previous release branch')
+        elif not os.path.exists(en_path):
             changelog_text = extract_changelog_bullets(version)
             with open(en_path, 'w') as f:
                 f.write(changelog_text + '\n')
@@ -643,7 +663,7 @@ jobs:
         cat > "$RUNNER_TEMP/release-pr-body.md" <<EOF
         Automated release PR for \`$TAG\`. Merge this PR to create the git tag and trigger the release build.
 
-        This PR is refreshed automatically whenever a PR merges to \`$BASE\`, so it always contains everything merged since the last release — there is no need to label PRs \`skip-release\` just to batch changes. To curate the release notes, edit the \`[Unreleased]\` section of CHANGELOG.md on \`$BASE\` (edits made directly on this branch are overwritten on refresh, except the Japanese fastlane changelog, which is carried over if hand-edited — please review it before merging).
+        This PR is refreshed automatically whenever a PR merges to \`$BASE\`, so it always contains everything merged since the last release — there is no need to label PRs \`skip-release\` just to batch changes. To curate the release notes, edit the \`[Unreleased]\` section of CHANGELOG.md on \`$BASE\` (edits made directly on this branch are overwritten on refresh, except hand-edited fastlane changelogs (Japanese and English), which are carried over — please review them before merging).
 
         Last refreshed: $(date -u '+%Y-%m-%d %H:%M UTC')
         EOF
