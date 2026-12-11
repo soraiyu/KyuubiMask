@@ -1,2 +1,1 @@
-• feat: add search filter to the app selection screen
-• chore: update build toolchain (Gradle 8.14.4, AGP 8.13.2, Kotlin 2.3.21) and test dependencies to address Dependabot security alerts in build-time transitive dependencies
+• Added search to the app selection screen. Filter apps by name or package name.
