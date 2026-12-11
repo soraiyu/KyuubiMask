@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - feat: add search filter to the app selection screen
+### Changed
+- chore: update build toolchain (Gradle 8.14.4, AGP 8.13.2, Kotlin 2.3.21) and test dependencies to address Dependabot security alerts in build-time transitive dependencies
 
 ## [1.9.0] - 2026-12-11
 
