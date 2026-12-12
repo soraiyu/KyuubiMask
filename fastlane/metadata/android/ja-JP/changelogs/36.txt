@@ -1,0 +1,2 @@
+• feat: add About screen (license, source code, donation, sister app FoxAppMemo, privacy policy), shared structure with FoxAppMemo; links open in the external browser, still no INTERNET permission
+• feat: unify fox orange palette around the launcher icon color #F6882D, shared with FoxAppMemo (deep derivative #B5560A for light-theme primary / white text)
