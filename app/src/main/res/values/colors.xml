@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Light theme with red/orange fox accents (dark palette lives in values-night) -->
+    <!-- Light theme with fox orange accents (dark palette lives in values-night).
+         Palette shared with the sister app FoxAppMemo; the base orange is the
+         launcher icon background (#F6882D). On light surfaces the base orange
+         is too light for text / white-on-orange (2.48:1), so `primary` uses
+         the deep derivative #B5560A (white on it: 4.88:1; it on #F7F7F7:
+         4.56:1). In the dark theme `primary` is the base orange itself. -->
 
-    <!-- Primary colors - Fox theme (orange/red) -->
-    <color name="primary">#FF6B35</color>
-    <color name="primary_dark">#E55A2B</color>
-    <color name="primary_variant">#FF8C5A</color>
+    <!-- Shared fox palette -->
+    <color name="fox_orange">#F6882D</color>
+    <color name="fox_orange_deep">#B5560A</color>
+    <color name="fox_orange_light">#FFA94D</color>
+
+    <!-- Primary colors - Fox theme -->
+    <color name="primary">@color/fox_orange_deep</color>
+    <color name="primary_dark">#9E4D09</color>
+    <color name="primary_variant">@color/fox_orange</color>
 
     <!-- Background - Light theme -->
     <color name="background">#F7F7F7</color>
@@ -22,8 +32,8 @@
     <color name="status_inactive">#D32F2F</color>
 
     <!-- Switch colors (on/checked state) -->
-    <color name="switch_thumb_on">#FF6B35</color>
-    <color name="switch_track_on">#FFCFB8</color>
+    <color name="switch_thumb_on">@color/fox_orange_deep</color>
+    <color name="switch_track_on">#FBD9BE</color>
     <!-- Switch colors (off/unchecked state) -->
     <color name="switch_thumb_off">#9E9E9E</color>
     <color name="switch_track_off">#E0E0E0</color>
@@ -35,5 +45,5 @@
     <color name="mask_off_icon">#9E9E9E</color>
 
     <!-- Launcher icon background (fox orange) -->
-    <color name="ic_launcher_background">#F6882D</color>
+    <color name="ic_launcher_background">@color/fox_orange</color>
 </resources>

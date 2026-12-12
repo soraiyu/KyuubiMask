@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Dark theme with red/orange fox accents -->
+    <!-- Dark theme with fox orange accents.
+         Palette shared with the sister app FoxAppMemo; the base orange is the
+         launcher icon background (#F6882D). On dark surfaces the base orange
+         itself works as `primary` (7.56:1 on #121212), with dark text on top
+         of it (6.87:1) instead of white (2.48:1). -->
 
-    <!-- Primary colors - Fox theme (orange/red) -->
-    <color name="primary">#FF6B35</color>
-    <color name="primary_dark">#E55A2B</color>
-    <color name="primary_variant">#FF8C5A</color>
+    <!-- Shared fox palette -->
+    <color name="fox_orange">#F6882D</color>
+    <color name="fox_orange_deep">#B5560A</color>
+    <color name="fox_orange_light">#FFA94D</color>
+
+    <!-- Primary colors - Fox theme -->
+    <color name="primary">@color/fox_orange</color>
+    <color name="primary_dark">@color/fox_orange_deep</color>
+    <color name="primary_variant">@color/fox_orange_light</color>
 
     <!-- Background - Dark theme -->
     <color name="background">#121212</color>
@@ -15,15 +24,15 @@
     <!-- Text colors -->
     <color name="text_primary">#FFFFFF</color>
     <color name="text_secondary">#B3B3B3</color>
-    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_on_primary">#1C1C1E</color>
 
     <!-- Status colors -->
     <color name="status_active">#4CAF50</color>
     <color name="status_inactive">#FF5252</color>
 
     <!-- Switch colors (on/checked state) -->
-    <color name="switch_thumb_on">#FF6B35</color>
-    <color name="switch_track_on">#664433</color>
+    <color name="switch_thumb_on">@color/fox_orange</color>
+    <color name="switch_track_on">#5C3D24</color>
     <!-- Switch colors (off/unchecked state) -->
     <color name="switch_thumb_off">#9E9E9E</color>
     <color name="switch_track_off">#3D3D3D</color>
