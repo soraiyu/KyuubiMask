@@ -28,6 +28,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read  # checkout only; build/upload need no repo writes
+
 jobs:
   build:
     name: Build APK

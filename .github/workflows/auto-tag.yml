@@ -1,7 +1,14 @@
 name: Auto Tag on PR Merge
 
 on:
-  pull_request:
+  # pull_request_target (not pull_request): PRs merged from a fork get a
+  # read-only GITHUB_TOKEN under pull_request, no matter what the job
+  # permissions say, so label/PR/branch writes fail with HTTP 403.
+  # This workflow is safe under pull_request_target because it only ever
+  # checks out the base branch (post-merge main) and runs inline scripts
+  # from the base branch's workflow definition — it never checks out or
+  # executes code from the PR head. Keep it that way.
+  pull_request_target:
     types: [closed]
     branches:
       - main
@@ -21,6 +28,9 @@ on:
           - minor
           - major
         default: patch
+
+# Least privilege by default; each job below grants only what it uses.
+permissions: {}
 
 concurrency:
   # Serialize release runs on the same base branch to prevent version/tag races
@@ -210,7 +220,7 @@ jobs:
     - name: Extract version and auto-bump if needed
       id: get_version
       env:
-        PR_LABELS: ${{ github.event_name == 'pull_request' && join(github.event.pull_request.labels.*.name, ',') || '' }}
+        PR_LABELS: ${{ github.event_name == 'pull_request_target' && join(github.event.pull_request.labels.*.name, ',') || '' }}
         DISPATCH_BUMP: ${{ github.event_name == 'workflow_dispatch' && inputs.bump || '' }}
         EXISTING_NUMBER: ${{ steps.detect.outputs.existing_number }}
         EXISTING_VERSION: ${{ steps.detect.outputs.existing_version }}
@@ -375,7 +385,7 @@ jobs:
         EVENT_NAME: ${{ github.event_name }}
         PR_TITLE: ${{ github.event.pull_request.title }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
-        PR_LABELS: ${{ github.event_name == 'pull_request' && join(github.event.pull_request.labels.*.name, ',') || '' }}
+        PR_LABELS: ${{ github.event_name == 'pull_request_target' && join(github.event.pull_request.labels.*.name, ',') || '' }}
       run: |
         python3 - <<'PYEOF'
         import re, os, subprocess
@@ -451,7 +461,7 @@ jobs:
                 new_sections.setdefault(cat, []).append(commit)
 
         # Fallback: use PR title if git log produced nothing
-        if not new_sections and event_name == 'pull_request' and pr_title:
+        if not new_sections and event_name == 'pull_request_target' and pr_title:
             if any(l in ('bug', 'fix', 'bugfix', 'type: bug') for l in pr_labels):
                 category = 'Fixed'
             elif any(l in ('enhancement', 'feature', 'new feature', 'type: enhancement') for l in pr_labels):
