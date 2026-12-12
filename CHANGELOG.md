@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- feat: add About screen (license, source code, donation, sister app FoxAppMemo, privacy policy), shared structure with FoxAppMemo; links open in the external browser, still no INTERNET permission
+### Changed
+- feat: unify fox orange palette around the launcher icon color #F6882D, shared with FoxAppMemo (deep derivative #B5560A for light-theme primary / white text)
+
 ## [1.9.1] - 2026-12-11
 
 ### Added

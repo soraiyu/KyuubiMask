@@ -60,7 +60,6 @@ class SettingsActivity : AppCompatActivity() {
 
     companion object {
         private const val DEBUG_POLL_INTERVAL_MS = 1000L
-        private const val DONATE_URL = "https://github.com/sponsors/soraiyu"
 
         // Distinct from the foreground service notification ID (1001) and from
         // masked notifications, which are posted with a tag.
@@ -277,15 +276,9 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        // Donation link
-        binding.tvDonateLink.setOnClickListener {
-            val uri = android.net.Uri.parse(DONATE_URL)
-            val intent = Intent(Intent.ACTION_VIEW, uri)
-            if (intent.resolveActivity(packageManager) != null) {
-                startActivity(intent)
-            } else {
-                Toast.makeText(this, R.string.error_open_link, Toast.LENGTH_SHORT).show()
-            }
+        // About screen (license / source / donation / sister app / privacy)
+        binding.tvAboutLink.setOnClickListener {
+            startActivity(Intent(this, AboutActivity::class.java))
         }
     }
 

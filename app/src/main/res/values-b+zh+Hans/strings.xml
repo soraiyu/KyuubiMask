@@ -136,4 +136,13 @@
 
     <!-- Donation -->
     <string name="donate_label">支持开发 ♥</string>
+
+    <!-- About -->
+    <string name="about_title">关于</string>
+    <string name="about_description">隐藏通知内容，防止身边的人窥视。</string>
+    <string name="about_license">许可证</string>
+    <string name="about_source_code">源代码</string>
+    <string name="about_privacy_policy">隐私政策</string>
+    <string name="about_foxappmemo_desc">姊妹应用：记录已安装应用的印象和评价</string>
+    <string name="about_back">返回</string>
 </resources>
