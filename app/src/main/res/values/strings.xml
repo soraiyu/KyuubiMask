@@ -136,4 +136,13 @@
 
     <!-- Donation -->
     <string name="donate_label">Support development ♥</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_description">Hides notification content from prying eyes nearby.</string>
+    <string name="about_license">License</string>
+    <string name="about_source_code">Source code</string>
+    <string name="about_privacy_policy">Privacy policy</string>
+    <string name="about_foxappmemo_desc">Sister app: record impressions and ratings of your installed apps</string>
+    <string name="about_back">Back</string>
 </resources>

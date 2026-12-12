@@ -21,8 +21,12 @@ import androidx.compose.ui.graphics.Color
  * - Masking OFF hint       → onSurfaceVariant   (#909090)
  */
 private val KyuubiDarkColorScheme = darkColorScheme(
-    primary = Color(0xFFFF6B35),           // Fox orange
-    onPrimary = Color(0xFFFFFFFF),
+    // Shared fox palette (see Color.kt): base orange on dark surfaces,
+    // with dark text on top instead of white for contrast.
+    primary = FoxOrange,
+    onPrimary = Color(0xFF1C1C1E),
+    secondary = FoxOrangeLight,
+    onSecondary = Color(0xFF1C1C1E),
     primaryContainer = Color(0xFF1A237E),   // Masking-on full-screen background
     onPrimaryContainer = Color(0xFFFFFFFF),
     background = Color(0xFF121212),

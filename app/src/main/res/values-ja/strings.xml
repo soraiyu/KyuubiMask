@@ -136,4 +136,13 @@
 
     <!-- Donation -->
     <string name="donate_label">開発を支援する ♥</string>
+
+    <!-- About -->
+    <string name="about_title">このアプリについて</string>
+    <string name="about_description">近くの視線から通知の内容を隠します。</string>
+    <string name="about_license">ライセンス</string>
+    <string name="about_source_code">ソースコード</string>
+    <string name="about_privacy_policy">プライバシーポリシー</string>
+    <string name="about_foxappmemo_desc">姉妹アプリ：インストール済みアプリの感想や評価を記録</string>
+    <string name="about_back">戻る</string>
 </resources>

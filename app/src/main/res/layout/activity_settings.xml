@@ -555,9 +555,9 @@
             android:drawablePadding="8dp"
             android:gravity="center_vertical" />
 
-        <!-- Donation Link -->
+        <!-- About (license / source / donation / sister app / privacy links) -->
         <TextView
-            android:id="@+id/tvDonateLink"
+            android:id="@+id/tvAboutLink"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -566,7 +566,7 @@
             android:paddingTop="8dp"
             android:paddingEnd="12dp"
             android:paddingBottom="8dp"
-            android:text="@string/donate_label"
+            android:text="@string/about_title"
             android:textColor="@color/text_secondary"
             android:textSize="12sp"
             android:gravity="center_vertical"
