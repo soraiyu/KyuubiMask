@@ -69,7 +69,6 @@ android {
 
 dependencies {
     // Jetpack libraries only - no external dependencies
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.4.10")
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
@@ -79,7 +78,7 @@ dependencies {
 
     // Testing dependencies
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.4.10")
+    testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.2.20")
     testImplementation("org.mockito:mockito-core:5.25.0")
     testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
     testImplementation("androidx.test:core:1.5.0")
