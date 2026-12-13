@@ -323,9 +323,10 @@ class SelectAppsActivity : AppCompatActivity() {
                         it.packageName.contains(query, ignoreCase = true)
                 }
             }
-            return source.sortedWith(
-                compareByDescending<AppItem> { it.storageKey in selectedKeys }.thenBy { it.label }
-            )
+            // Keep the order established at load time (selected first, then
+            // alphabetical). Re-sorting on every toggle made the tapped row
+            // jump to the top while the user was still browsing the list.
+            return source
         }
 
         private fun refreshDisplayList() {
@@ -365,8 +366,8 @@ class SelectAppsActivity : AppCompatActivity() {
                     selectedKeys.remove(item.storageKey)
                 }
                 onToggle(item, isChecked)
-                // Re-apply current sort/filter (selected-first sort depends on selectedKeys)
-                refreshDisplayList()
+                // Deliberately no refreshDisplayList(): the row order stays
+                // fixed while this screen is open (see computeDisplayList).
             }
             holder.itemView.setOnClickListener {
                 holder.checkBox.toggle()
