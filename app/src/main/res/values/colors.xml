@@ -29,7 +29,8 @@
 
     <!-- Status colors -->
     <color name="status_active">#388E3C</color>
-    <color name="status_inactive">#D32F2F</color>
+    <color name="status_inactive">#616161</color>
+    <color name="status_warning">#C62828</color>
 
     <!-- Switch colors (on/checked state) -->
     <color name="switch_thumb_on">@color/fox_orange_deep</color>

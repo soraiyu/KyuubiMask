@@ -12,7 +12,6 @@
     
     <!-- Settings -->
     <string name="label_enable_masking">Enable Notification Masking</string>
-    <string name="label_enable_description">Hide sensitive notification content</string>
     <string name="btn_grant_permission">Grant Notification Access</string>
     <string name="btn_grant_post_notification">Grant Post Notification Permission</string>
     <string name="hint_restricted_settings">If you can\'t enable it in the system settings, open this app\'s App info page first, tap the menu (⋮) in the top right, and choose \"Allow restricted settings\".</string>
@@ -30,10 +29,12 @@
 
     <!-- Select Apps screen -->
     <string name="label_select_apps_title">Select Apps to Mask</string>
-    <string name="label_select_apps_hint">Check any other app you want to mask notifications from. Built-in preset apps are managed from Settings.</string>
+    <string name="label_select_apps_hint">Check any other app you want to mask notifications from. Built-in preset apps (%1$s) are not listed here — manage them with the switches in Settings.</string>
     <string name="label_work_profile">Work</string>
     <string name="chip_work_only">Work only</string>
     <string name="search_apps_hint">Search apps</string>
+    <string name="label_loading_apps">Loading apps…</string>
+    <string name="label_no_apps_available">No apps available to select.</string>
     <string name="label_no_apps_found">No apps match your search.</string>
     
     <!-- Notification Settings -->
@@ -94,15 +95,9 @@
     <string name="onboarding_page2_desc">Notification content is replaced with “New notification.” Tapping opens the original app without revealing the content.</string>
     <string name="onboarding_page3_title">Privacy First</string>
     <string name="onboarding_page3_desc">Notification content is never stored or displayed. In practice, this greatly reduces the risk of others reading your messages.</string>
-    <string name="onboarding_page4_title">Want to review later?</string>
-    <string name="onboarding_page4_desc">Use Android\'s notification history (Settings → Notifications → Notification history).</string>
     <string name="onboarding_page5_title">Before you continue — please read</string>
     <string name="onboarding_page5_desc">The next step opens Android\'s Notification Access settings. If you enable KyuubiMask there, this app will be able to read all notifications posted on this device, including their content.\n\nKyuubiMask uses this access for one purpose only: to replace notification content with “New notification” so others cannot read it.\n\n• Notification content is processed in memory only and is never stored\n• This app has no internet permission — nothing can be sent anywhere\n• You can turn access off at any time in Android settings\n\nOn the next screen, find \"KyuubiMask\" in the list and turn it on. A confirmation dialog will appear — tap \"Allow\" to finish.</string>
 
-    <!-- Privacy Dialog (shown on first launch) -->
-    <string name="privacy_dialog_title">Welcome to KyuubiMask</string>
-    <string name="privacy_dialog_message">• Notification content is never stored or transmitted. It is processed in memory and immediately discarded.\n• There is no internet permission — it is impossible for data to leave your device.\n• Only settings are saved locally (list of masked apps, ON/OFF state, vibration pattern).\n• Notification access permission is used solely to mask content; the content itself is never saved.\n• KyuubiMask is fully open-source (MIT) — anyone can verify the code.\n• Protect your privacy with peace of mind 🦊</string>
-    <string name="privacy_dialog_button_ok">Got it</string>
 
     <!-- Language Settings -->
     <string name="label_language_settings">Language</string>
@@ -129,13 +124,22 @@
     <string name="tile_label_masking_on">Masking On</string>
     <string name="tile_label_masking_off">Normal Display</string>
 
-    <!-- Main Toggle Screen -->
-    <string name="toggle_status_masking_on">Masking ON\n(Hiding notifications)</string>
-    <string name="toggle_status_masking_off">Normal Display\n(Showing notifications)</string>
-    <string name="toggle_hint">Tap to toggle</string>
 
     <!-- Donation -->
     <string name="donate_label">Support development ♥</string>
+
+    <!-- Help -->
+    <string name="onboarding_close">Close</string>
+    <string name="label_help">Help</string>
+    <string name="btn_how_to_use">How to use</string>
+    <string name="help_notification_history_title">Want to review a notification later?</string>
+    <string name="help_notification_history_desc">Use Android\'s notification history (Settings → Notifications → Notification history).</string>
+    <string name="label_qs_tile">Quick Settings tile</string>
+    <string name="desc_qs_tile">Add the KyuubiMask tile to Quick Settings to switch masking on or off with one tap from the notification shade.</string>
+    <string name="btn_add_qs_tile">Add tile</string>
+    <string name="toast_qs_tile_already_added">The tile is already in Quick Settings.</string>
+    <string name="toast_qs_tile_added">Tile added to Quick Settings.</string>
+    <string name="toast_qs_tile_not_added">The tile was not added.</string>
 
     <!-- About -->
     <string name="about_title">About</string>

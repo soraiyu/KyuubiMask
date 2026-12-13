@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Settings help card: "How to use" reopens onboarding for review, notification-history tip moved there from onboarding (now 4 pages), and Quick Settings tile guidance with an Android 13+ add-tile request
+- App icons in the app-selection list, plus loading and empty states
+### Changed
+- App-selection hint now names the built-in preset apps that are managed from Settings
+### Fixed
+- App-selection row order no longer jumps while toggling checkboxes
+- "Permission required" status uses a warning color; masking OFF is neutral instead of red
+### Removed
+- Unused Compose MainToggleScreen (and Compose dependencies) and unused strings in all four locales
+
 ## [1.9.2] - 2026-12-12
 
 ### Added

@@ -18,14 +18,21 @@ import com.rtneg.kyuubimask.databinding.ActivityOnboardingBinding
 
 /**
  * OnboardingActivity - Shown on first launch instead of the privacy dialog.
- * Displays a 5-page horizontal swipe onboarding with:
+ * Displays a 4-page horizontal swipe onboarding with:
  *   - Skip button (top right) to dismiss at any time
  *   - Page indicator dots (TabLayout)
  *   - Next button that becomes "Get Started" on the last page
  */
 class OnboardingActivity : AppCompatActivity() {
 
+    companion object {
+        /** True when reopened from Settings' "How to use" link for review. */
+        const val EXTRA_REVIEW_MODE = "extra_review_mode"
+    }
+
     private lateinit var binding: ActivityOnboardingBinding
+    private val isReviewMode: Boolean
+        get() = intent.getBooleanExtra(EXTRA_REVIEW_MODE, false)
     private lateinit var prefsRepository: PreferencesRepository
 
     private var tabMediator: TabLayoutMediator? = null
@@ -47,11 +54,6 @@ class OnboardingActivity : AppCompatActivity() {
                 titleRes = R.string.onboarding_page3_title,
                 descRes  = R.string.onboarding_page3_desc,
                 imageRes = R.drawable.ic_privacy
-            ),
-            OnboardingPage(
-                titleRes = R.string.onboarding_page4_title,
-                descRes  = R.string.onboarding_page4_desc,
-                imageRes = R.drawable.ic_mask_off
             ),
             OnboardingPage(
                 titleRes = R.string.onboarding_page5_title,
@@ -115,8 +117,11 @@ class OnboardingActivity : AppCompatActivity() {
             if (current < pages.lastIndex) {
                 binding.viewPager.currentItem = current + 1
             } else {
-                // Last page CTA: open notification listener settings, then finish onboarding
-                openNotificationListenerSettings()
+                if (!isReviewMode) {
+                    // Last page CTA: open notification listener settings, then finish onboarding.
+                    // In review mode (reopened from Settings) it simply closes.
+                    openNotificationListenerSettings()
+                }
                 finishOnboarding()
             }
         }
@@ -128,7 +133,11 @@ class OnboardingActivity : AppCompatActivity() {
     private fun updateButtonLabel(position: Int) {
         val isLast = position == pages.lastIndex
         binding.btnNext.setText(
-            if (isLast) R.string.onboarding_start else R.string.onboarding_next
+            when {
+                !isLast -> R.string.onboarding_next
+                isReviewMode -> R.string.onboarding_close
+                else -> R.string.onboarding_start
+            }
         )
         binding.btnSkip.visibility =
             if (isLast) android.view.View.INVISIBLE else android.view.View.VISIBLE

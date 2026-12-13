@@ -12,7 +12,6 @@
 
     <!-- Settings -->
     <string name="label_enable_masking">通知マスクを有効にする</string>
-    <string name="label_enable_description">通知の内容を非表示にします</string>
     <string name="btn_grant_permission">通知アクセスを許可する</string>
     <string name="btn_grant_post_notification">通知の送信権限を許可する</string>
     <string name="hint_restricted_settings">システムの画面で有効にできない場合は、先にアプリ情報 → 右上のメニュー（⋮）→「制限付き設定を許可」を選んでください</string>
@@ -30,10 +29,12 @@
 
     <!-- Select Apps screen -->
     <string name="label_select_apps_title">マスク対象アプリを選択</string>
-    <string name="label_select_apps_hint">マスクしたいその他のアプリにチェックを入れてください。ビルトインプリセットのアプリは設定画面で管理します。</string>
+    <string name="label_select_apps_hint">マスクしたいその他のアプリにチェックを入れてください。ビルトインプリセット（%1$s）はここには表示されません。設定画面のスイッチで管理してください。</string>
     <string name="label_work_profile">仕事用</string>
     <string name="chip_work_only">仕事用のみ</string>
     <string name="search_apps_hint">アプリを検索</string>
+    <string name="label_loading_apps">アプリを読み込み中…</string>
+    <string name="label_no_apps_available">選択できるアプリがありません。</string>
     <string name="label_no_apps_found">一致するアプリがありません</string>
 
     <!-- Notification Settings -->
@@ -94,15 +95,9 @@
     <string name="onboarding_page2_desc">通知内容を「新しい通知」という定型文に置き換えます。タップすると内容を見せずに元のアプリが開きます。</string>
     <string name="onboarding_page3_title">プライバシー最優先</string>
     <string name="onboarding_page3_desc">通知内容は一切保存・表示しません。実用上は他人に内容が読まれるリスクを大幅に減らせます。</string>
-    <string name="onboarding_page4_title">あとで見たいときは？</string>
-    <string name="onboarding_page4_desc">Androidの通知履歴を使ってください（設定 → 通知 → 通知履歴）</string>
     <string name="onboarding_page5_title">続ける前に — 必ずお読みください</string>
     <string name="onboarding_page5_desc">次のステップでは Android の「通知へのアクセス」設定を開きます。そこで九尾マスクを有効にすると、このアプリは端末に届くすべての通知（内容を含む）を読み取ることができるようになります。\n\nこのアクセスの用途は1つだけです。通知内容を「新しい通知」という定型文に置き換え、他人に読まれないようにすることです。\n\n• 通知内容はメモリ上でのみ処理され、保存されることはありません\n• このアプリにはインターネット権限がありません — どこにも送信できません\n• アクセスは Android の設定からいつでもオフにできます\n\n次の画面の一覧で「九尾マスク」を選んでONにしてください。確認ダイアログが表示されたら「許可」を押せば完了です。</string>
 
-    <!-- Privacy Dialog (shown on first launch) -->
-    <string name="privacy_dialog_title">九尾マスクへようこそ</string>
-    <string name="privacy_dialog_message">• 通知の内容は一切保存・送信せず、メモリ上で即時に処理されたあと破棄されます。\n• インターネット接続の権限を持たないため、データが外部へ送信されることはありません。\n• 保存するのは設定（マスク対象アプリのリスト、ON/OFF状態、振動パターン）のみです。\n• 通知アクセス権限を使って内容をマスクしますが、内容の記録は一切行いません。\n• すべてオープンソース（MIT）で、コードをいつでも確認できます。\n• どうぞ安心してお使いください🦊</string>
-    <string name="privacy_dialog_button_ok">了解しました</string>
 
     <!-- Language Settings -->
     <string name="label_language_settings">言語</string>
@@ -129,13 +124,22 @@
     <string name="tile_label_masking_on">マスク中</string>
     <string name="tile_label_masking_off">通常表示</string>
 
-    <!-- Main Toggle Screen -->
-    <string name="toggle_status_masking_on">マスク中\n(通知を隠しています)</string>
-    <string name="toggle_status_masking_off">通常表示\n(通知をそのまま表示)</string>
-    <string name="toggle_hint">タップで切り替え</string>
 
     <!-- Donation -->
     <string name="donate_label">開発を支援する ♥</string>
+
+    <!-- Help -->
+    <string name="onboarding_close">閉じる</string>
+    <string name="label_help">ヘルプ</string>
+    <string name="btn_how_to_use">使い方</string>
+    <string name="help_notification_history_title">あとで通知を見たいときは？</string>
+    <string name="help_notification_history_desc">Androidの通知履歴を使ってください（設定 → 通知 → 通知履歴）。</string>
+    <string name="label_qs_tile">クイック設定タイル</string>
+    <string name="desc_qs_tile">クイック設定にKyuubiMaskのタイルを追加すると、通知シェードからワンタップでマスクのON/OFFを切り替えられます。</string>
+    <string name="btn_add_qs_tile">タイルを追加</string>
+    <string name="toast_qs_tile_already_added">タイルはすでにクイック設定にあります。</string>
+    <string name="toast_qs_tile_added">タイルをクイック設定に追加しました。</string>
+    <string name="toast_qs_tile_not_added">タイルは追加されませんでした。</string>
 
     <!-- About -->
     <string name="about_title">このアプリについて</string>

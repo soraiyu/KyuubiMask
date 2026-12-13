@@ -12,7 +12,6 @@
 
     <!-- Settings -->
     <string name="label_enable_masking">啟用通知遮罩</string>
-    <string name="label_enable_description">隱藏敏感的通知內容</string>
     <string name="btn_grant_permission">授予通知存取權限</string>
     <string name="btn_grant_post_notification">授予發送通知權限</string>
     <string name="hint_restricted_settings">如果在系統設定中無法啟用，請先開啟本應用的應用資訊，點按右上角的選單（⋮），選擇「允許受限設定」。</string>
@@ -30,10 +29,12 @@
 
     <!-- Select Apps screen -->
     <string name="label_select_apps_title">選擇要遮罩的應用程式</string>
-    <string name="label_select_apps_hint">勾選您希望隱藏通知的其他應用程式。內建預設應用程式在設定中管理。</string>
+    <string name="label_select_apps_hint">勾選您希望隱藏通知的其他應用程式。內建預設應用程式（%1$s）不會顯示在此處，請在設定中用開關管理。</string>
     <string name="label_work_profile">工作</string>
     <string name="chip_work_only">僅工作</string>
     <string name="search_apps_hint">搜尋應用程式</string>
+    <string name="label_loading_apps">正在載入應用程式…</string>
+    <string name="label_no_apps_available">沒有可選擇的應用程式。</string>
     <string name="label_no_apps_found">沒有符合的應用程式。</string>
 
     <!-- Notification Settings -->
@@ -94,15 +95,9 @@
     <string name="onboarding_page2_desc">通知內容會被替換為「新通知」。點擊通知可直接開啟原應用程式，無需顯示內容。</string>
     <string name="onboarding_page3_title">隱私至上</string>
     <string name="onboarding_page3_desc">通知內容不會被儲存或顯示，有效降低他人窺視您訊息內容的風險。</string>
-    <string name="onboarding_page4_title">想稍後查看？</string>
-    <string name="onboarding_page4_desc">請使用 Android 的通知記錄（設定 → 通知 → 通知記錄）。</string>
     <string name="onboarding_page5_title">繼續之前 — 請務必閱讀</string>
     <string name="onboarding_page5_desc">下一步將開啟 Android 的「通知存取」設定。在那裡啟用九尾面具後，本應用程式將能夠讀取傳送到此裝置的所有通知（包括其內容）。\n\n此存取權只有一個用途：將通知內容替換為「新通知」，防止他人閱讀。\n\n• 通知內容僅在記憶體中處理，絕不會被儲存\n• 本應用程式沒有網路權限 — 無法向任何地方傳送資料\n• 您可以隨時在 Android 設定中關閉此存取權\n\n在下一個畫面的清單中找到「九尾面具」並將其開啟。出現確認對話框時，點擊「允許」即可完成。</string>
 
-    <!-- Privacy Dialog (shown on first launch) -->
-    <string name="privacy_dialog_title">歡迎使用九尾面具</string>
-    <string name="privacy_dialog_message">• 通知內容不會被儲存或傳輸，在記憶體中處理後立即丟棄。\n• 本應用程式無網路權限，資料不可能離開您的裝置。\n• 僅儲存設定（遮罩應用程式清單、開/關狀態、振動模式）。\n• 通知存取權限僅用於遮罩內容，不會記錄任何內容。\n• 九尾面具完全開源（MIT），任何人均可審查程式碼。\n• 安心保護您的隱私 🦊</string>
-    <string name="privacy_dialog_button_ok">我知道了</string>
 
     <!-- Language Settings -->
     <string name="label_language_settings">語言</string>
@@ -129,13 +124,22 @@
     <string name="tile_label_masking_on">遮罩已開啟</string>
     <string name="tile_label_masking_off">正常顯示</string>
 
-    <!-- Main Toggle Screen -->
-    <string name="toggle_status_masking_on">遮罩已開啟\n（正在隱藏通知）</string>
-    <string name="toggle_status_masking_off">正常顯示\n（正在顯示通知）</string>
-    <string name="toggle_hint">點擊切換</string>
 
     <!-- Donation -->
     <string name="donate_label">支持開發 ♥</string>
+
+    <!-- Help -->
+    <string name="onboarding_close">關閉</string>
+    <string name="label_help">幫助</string>
+    <string name="btn_how_to_use">使用方法</string>
+    <string name="help_notification_history_title">想稍後查看通知？</string>
+    <string name="help_notification_history_desc">請使用 Android 的通知記錄（設定 → 通知 → 通知記錄）。</string>
+    <string name="label_qs_tile">快速設定磚</string>
+    <string name="desc_qs_tile">將 KyuubiMask 磚新增到快速設定，即可在通知欄中一鍵開啟或關閉遮罩。</string>
+    <string name="btn_add_qs_tile">新增磚</string>
+    <string name="toast_qs_tile_already_added">磚已在快速設定中。</string>
+    <string name="toast_qs_tile_added">磚已新增到快速設定。</string>
+    <string name="toast_qs_tile_not_added">磚未新增。</string>
 
     <!-- About -->
     <string name="about_title">關於</string>

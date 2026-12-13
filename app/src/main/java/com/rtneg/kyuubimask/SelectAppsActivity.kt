@@ -8,6 +8,7 @@ package com.rtneg.kyuubimask
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.os.Process
 import android.os.UserManager
@@ -17,6 +18,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -66,6 +68,8 @@ class SelectAppsActivity : AppCompatActivity() {
         val isSelected: Boolean,
         /** True when this app belongs to a managed/work profile (i.e. not the calling user's profile). */
         val isWorkProfile: Boolean,
+        /** Launcher icon, loaded off the main thread; null if unavailable. */
+        val icon: Drawable?,
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,6 +83,14 @@ class SelectAppsActivity : AppCompatActivity() {
 
         prefsRepository = (applicationContext as KyuubiMaskApp).prefsRepository
 
+        // Name the preset apps explicitly so their absence from this list
+        // does not look like a bug; the list is generated from PresetApps so
+        // it stays correct when presets are added.
+        findViewById<TextView>(R.id.textViewSelectAppsHint).text = getString(
+            R.string.label_select_apps_hint,
+            PresetApps.all.joinToString(", ") { getString(it.labelRes) },
+        )
+
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerViewApps)
         recyclerView.layoutManager = LinearLayoutManager(this)
 
@@ -86,6 +98,9 @@ class SelectAppsActivity : AppCompatActivity() {
         val chipWorkOnly = findViewById<Chip>(R.id.chipWorkOnly)
         val editTextSearch = findViewById<TextInputEditText>(R.id.editTextSearchApps)
         val textViewNoAppsFound = findViewById<TextView>(R.id.textViewNoAppsFound)
+        val layoutLoadingApps = findViewById<View>(R.id.layoutLoadingApps)
+        // Until loading finishes, show the spinner instead of an empty list.
+        recyclerView.visibility = View.GONE
 
         // The adapter is created once the app list has loaded; until then the search
         // field simply holds the query, which is applied when the adapter appears.
@@ -105,6 +120,12 @@ class SelectAppsActivity : AppCompatActivity() {
                 getString(R.string.label_work_profile),
                 onDisplayCountChanged = { count ->
                     val isEmpty = count == 0
+                    // Distinguish "nothing to select at all" from "search or
+                    // filter matched nothing".
+                    textViewNoAppsFound.setText(
+                        if (items.isEmpty()) R.string.label_no_apps_available
+                        else R.string.label_no_apps_found
+                    )
                     textViewNoAppsFound.visibility = if (isEmpty) View.VISIBLE else View.GONE
                     recyclerView.visibility = if (isEmpty) View.GONE else View.VISIBLE
                 },
@@ -116,6 +137,7 @@ class SelectAppsActivity : AppCompatActivity() {
                 }
             }
             adapter = appListAdapter
+            layoutLoadingApps.visibility = View.GONE
             recyclerView.adapter = appListAdapter
             appListAdapter.searchQuery = editTextSearch.text?.toString().orEmpty()
 
@@ -164,6 +186,12 @@ class SelectAppsActivity : AppCompatActivity() {
                         .filter { (pkg, _) -> pkg != packageName && pkg !in builtInPackages }
                         .forEach { (pkg, activities) ->
                             val label = activities.firstOrNull()?.label?.toString() ?: pkg
+                            val icon = try {
+                                activities.firstOrNull()
+                                    ?.getIcon(resources.displayMetrics.densityDpi)
+                            } catch (_: Exception) {
+                                null
+                            }
                             val storageKey = PreferencesRepository.profileAppKey(pkg, userId)
                             items.add(
                                 AppItem(
@@ -173,6 +201,7 @@ class SelectAppsActivity : AppCompatActivity() {
                                     storageKey = storageKey,
                                     isSelected = prefsRepository.isUserSelectedApp(pkg, userId),
                                     isWorkProfile = isWorkProfile,
+                                    icon = icon,
                                 )
                             )
                         }
@@ -200,6 +229,11 @@ class SelectAppsActivity : AppCompatActivity() {
                     } catch (e: PackageManager.NameNotFoundException) {
                         pkg
                     }
+                    val icon = try {
+                        packageManager.getApplicationIcon(pkg)
+                    } catch (_: PackageManager.NameNotFoundException) {
+                        null
+                    }
                     val storageKey = PreferencesRepository.profileAppKey(pkg, 0)
                     items.add(
                         AppItem(
@@ -209,6 +243,7 @@ class SelectAppsActivity : AppCompatActivity() {
                             storageKey = storageKey,
                             isSelected = prefsRepository.isUserSelectedApp(pkg, 0),
                             isWorkProfile = false,
+                            icon = icon,
                         )
                     )
                 }
@@ -301,6 +336,7 @@ class SelectAppsActivity : AppCompatActivity() {
         }
 
         class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+            val ivIcon: ImageView = view.findViewById(R.id.ivAppIcon)
             val tvLabel: TextView = view.findViewById(R.id.tvAppLabel)
             val tvPackage: TextView = view.findViewById(R.id.tvAppPackage)
             val checkBox: CheckBox = view.findViewById(R.id.checkBoxApp)
@@ -323,9 +359,10 @@ class SelectAppsActivity : AppCompatActivity() {
                         it.packageName.contains(query, ignoreCase = true)
                 }
             }
-            return source.sortedWith(
-                compareByDescending<AppItem> { it.storageKey in selectedKeys }.thenBy { it.label }
-            )
+            // Keep the order established at load time (selected first, then
+            // alphabetical). Re-sorting on every toggle made the tapped row
+            // jump to the top while the user was still browsing the list.
+            return source
         }
 
         private fun refreshDisplayList() {
@@ -343,6 +380,8 @@ class SelectAppsActivity : AppCompatActivity() {
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val item = getItem(position)
+            holder.ivIcon.setImageDrawable(item.icon)
+            holder.ivIcon.contentDescription = null
             holder.tvLabel.text = item.label
             // For work-profile apps, append the profile badge to the package name line so the
             // user can clearly distinguish them from the same app in their personal profile.
@@ -365,8 +404,8 @@ class SelectAppsActivity : AppCompatActivity() {
                     selectedKeys.remove(item.storageKey)
                 }
                 onToggle(item, isChecked)
-                // Re-apply current sort/filter (selected-first sort depends on selectedKeys)
-                refreshDisplayList()
+                // Deliberately no refreshDisplayList(): the row order stays
+                // fixed while this screen is open (see computeDisplayList).
             }
             holder.itemView.setOnClickListener {
                 holder.checkBox.toggle()
