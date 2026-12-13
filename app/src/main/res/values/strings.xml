@@ -94,8 +94,6 @@
     <string name="onboarding_page2_desc">Notification content is replaced with “New notification.” Tapping opens the original app without revealing the content.</string>
     <string name="onboarding_page3_title">Privacy First</string>
     <string name="onboarding_page3_desc">Notification content is never stored or displayed. In practice, this greatly reduces the risk of others reading your messages.</string>
-    <string name="onboarding_page4_title">Want to review later?</string>
-    <string name="onboarding_page4_desc">Use Android\'s notification history (Settings → Notifications → Notification history).</string>
     <string name="onboarding_page5_title">Before you continue — please read</string>
     <string name="onboarding_page5_desc">The next step opens Android\'s Notification Access settings. If you enable KyuubiMask there, this app will be able to read all notifications posted on this device, including their content.\n\nKyuubiMask uses this access for one purpose only: to replace notification content with “New notification” so others cannot read it.\n\n• Notification content is processed in memory only and is never stored\n• This app has no internet permission — nothing can be sent anywhere\n• You can turn access off at any time in Android settings\n\nOn the next screen, find \"KyuubiMask\" in the list and turn it on. A confirmation dialog will appear — tap \"Allow\" to finish.</string>
 
@@ -136,6 +134,19 @@
 
     <!-- Donation -->
     <string name="donate_label">Support development ♥</string>
+
+    <!-- Help -->
+    <string name="onboarding_close">Close</string>
+    <string name="label_help">Help</string>
+    <string name="btn_how_to_use">How to use</string>
+    <string name="help_notification_history_title">Want to review a notification later?</string>
+    <string name="help_notification_history_desc">Use Android's notification history (Settings → Notifications → Notification history).</string>
+    <string name="label_qs_tile">Quick Settings tile</string>
+    <string name="desc_qs_tile">Add the KyuubiMask tile to Quick Settings to switch masking on or off with one tap from the notification shade.</string>
+    <string name="btn_add_qs_tile">Add tile</string>
+    <string name="toast_qs_tile_already_added">The tile is already in Quick Settings.</string>
+    <string name="toast_qs_tile_added">Tile added to Quick Settings.</string>
+    <string name="toast_qs_tile_not_added">The tile was not added.</string>
 
     <!-- About -->
     <string name="about_title">About</string>

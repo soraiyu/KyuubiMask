@@ -7,11 +7,13 @@ package com.rtneg.kyuubimask
 
 import android.Manifest
 import android.app.NotificationManager
+import android.app.StatusBarManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
+import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -274,6 +276,24 @@ class SettingsActivity : AppCompatActivity() {
                 DebugLogRepository.clear()
                 refreshDebugLog()
             }
+        }
+
+        // Help: reopen onboarding for review (without sending the user to
+        // system settings again at the end)
+        binding.btnHowToUse.setOnClickListener {
+            startActivity(
+                Intent(this, OnboardingActivity::class.java)
+                    .putExtra(OnboardingActivity.EXTRA_REVIEW_MODE, true)
+            )
+        }
+
+        // Help: ask Android 13+ to add the Quick Settings tile. On older
+        // versions the tile can only be added manually, so hide the button
+        // and keep the explanatory text.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            binding.btnAddQsTile.setOnClickListener { requestAddQsTile() }
+        } else {
+            binding.btnAddQsTile.visibility = View.GONE
         }
 
         // About screen (license / source / donation / sister app / privacy)
@@ -607,6 +627,30 @@ class SettingsActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.not_now, null)
             .show()
+    }
+
+    /**
+     * Asks the system (Android 13+) to prompt the user to add the masking
+     * Quick Settings tile, so the tile is discoverable from inside the app.
+     */
+    private fun requestAddQsTile() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val statusBarManager = getSystemService(StatusBarManager::class.java) ?: return
+        statusBarManager.requestAddTileService(
+            ComponentName(this, MaskToggleTileService::class.java),
+            getString(R.string.tile_label_masking_on),
+            Icon.createWithResource(this, R.drawable.ic_mask_on),
+            ContextCompat.getMainExecutor(this),
+        ) { result ->
+            val messageRes = when (result) {
+                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED ->
+                    R.string.toast_qs_tile_already_added
+                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ->
+                    R.string.toast_qs_tile_added
+                else -> R.string.toast_qs_tile_not_added
+            }
+            Toast.makeText(this, messageRes, Toast.LENGTH_SHORT).show()
+        }
     }
 
     /**
