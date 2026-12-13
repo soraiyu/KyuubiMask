@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-13
+
 ### Added
 - Settings help card: "How to use" reopens onboarding for review, notification-history tip moved there from onboarding (now 4 pages), and Quick Settings tile guidance with an Android 13+ add-tile request
 - App icons in the app-selection list, plus loading and empty states
@@ -258,7 +260,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time debug log viewer
 - Complete offline operation
 
-[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.2...HEAD
+[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.3...HEAD
+[1.9.3]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/soraiyu/KyuubiMask/compare/v1.8.1...v1.9.0
