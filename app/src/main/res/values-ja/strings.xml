@@ -34,6 +34,8 @@
     <string name="label_work_profile">仕事用</string>
     <string name="chip_work_only">仕事用のみ</string>
     <string name="search_apps_hint">アプリを検索</string>
+    <string name="label_loading_apps">アプリを読み込み中…</string>
+    <string name="label_no_apps_available">選択できるアプリがありません。</string>
     <string name="label_no_apps_found">一致するアプリがありません</string>
 
     <!-- Notification Settings -->

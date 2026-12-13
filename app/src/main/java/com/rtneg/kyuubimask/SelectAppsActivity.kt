@@ -98,6 +98,9 @@ class SelectAppsActivity : AppCompatActivity() {
         val chipWorkOnly = findViewById<Chip>(R.id.chipWorkOnly)
         val editTextSearch = findViewById<TextInputEditText>(R.id.editTextSearchApps)
         val textViewNoAppsFound = findViewById<TextView>(R.id.textViewNoAppsFound)
+        val layoutLoadingApps = findViewById<View>(R.id.layoutLoadingApps)
+        // Until loading finishes, show the spinner instead of an empty list.
+        recyclerView.visibility = View.GONE
 
         // The adapter is created once the app list has loaded; until then the search
         // field simply holds the query, which is applied when the adapter appears.
@@ -117,6 +120,12 @@ class SelectAppsActivity : AppCompatActivity() {
                 getString(R.string.label_work_profile),
                 onDisplayCountChanged = { count ->
                     val isEmpty = count == 0
+                    // Distinguish "nothing to select at all" from "search or
+                    // filter matched nothing".
+                    textViewNoAppsFound.setText(
+                        if (items.isEmpty()) R.string.label_no_apps_available
+                        else R.string.label_no_apps_found
+                    )
                     textViewNoAppsFound.visibility = if (isEmpty) View.VISIBLE else View.GONE
                     recyclerView.visibility = if (isEmpty) View.GONE else View.VISIBLE
                 },
@@ -128,6 +137,7 @@ class SelectAppsActivity : AppCompatActivity() {
                 }
             }
             adapter = appListAdapter
+            layoutLoadingApps.visibility = View.GONE
             recyclerView.adapter = appListAdapter
             appListAdapter.searchQuery = editTextSearch.text?.toString().orEmpty()
 
