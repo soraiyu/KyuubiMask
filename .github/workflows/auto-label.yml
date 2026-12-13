@@ -1,11 +1,11 @@
 name: Auto Label PR
 
 on:
-  # pull_request_target (not pull_request) so fork PRs can be labelled too:
-  # under pull_request their GITHUB_TOKEN is read-only. This workflow never
-  # checks out or executes PR code — it only reads the changed-file list
-  # via the API and edits labels. Keep it that way.
-  pull_request_target:
+  # pull_request (not pull_request_target, which GitHub blocks by
+  # default in public repositories since 2026-12-02). Fork PRs get a
+  # read-only token and are skipped by the job guard below; auto-tag
+  # re-checks changed files itself, so labelling is cosmetic there.
+  pull_request:
     types: [opened, synchronize, reopened]
     branches:
       - main
@@ -19,6 +19,7 @@ jobs:
     # Don't run on the automated release PRs created by auto-tag.yml
     # Don't run on the automated F-Droid metadata PRs created by update-fdroid.yml
     if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
       !contains(github.event.pull_request.labels.*.name, 'release') &&
       !contains(github.event.pull_request.labels.*.name, 'fdroid')
     name: Apply skip-release label for non-app changes
