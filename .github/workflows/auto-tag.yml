@@ -1,15 +1,9 @@
 name: Auto Tag on PR Merge
 
 on:
-  # pull_request_target (not pull_request): PRs merged from a fork get a
-  # read-only GITHUB_TOKEN under pull_request, no matter what the job
-  # permissions say, so label/PR/branch writes fail with HTTP 403.
-  # This workflow is safe under pull_request_target because it only ever
-  # checks out the base branch (post-merge main) and runs inline scripts
-  # from the base branch's workflow definition — it never checks out or
-  # executes code from the PR head. Keep it that way.
-  pull_request_target:
-    types: [closed]
+  # push (not pull_request / pull_request_target): see the classify
+  # job below for why. Merged-PR metadata is recovered via the API.
+  push:
     branches:
       - main
       - master
@@ -34,10 +28,93 @@ permissions: {}
 
 concurrency:
   # Serialize release runs on the same base branch to prevent version/tag races
-  group: release-${{ github.event.pull_request.base.ref || inputs.base_branch || github.event.repository.default_branch }}
+  group: release-${{ inputs.base_branch || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
+  # Phase 0: Classify the push. This workflow triggers on push to the base
+  # branch (not pull_request / pull_request_target):
+  #   * pull_request from a fork gets a read-only GITHUB_TOKEN, so the
+  #     label/PR/branch writes below fail with HTTP 403.
+  #   * pull_request_target is blocked by GitHub's default Actions event
+  #     policy in public repositories since 2026-12-02 (runs end in
+  #     startup_failure with zero jobs) unless an event policy allows it.
+  # A push to main runs in the base repository context with a write token,
+  # and the merged PR is recovered from the pushed commit via the API.
+  classify:
+    name: Classify push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read       # list PRs associated with the pushed commit
+      pull-requests: read  # read merged PR labels/files
+    outputs:
+      mode: ${{ steps.classify.outputs.mode }}
+      pr_number: ${{ steps.classify.outputs.pr_number }}
+      pr_title: ${{ steps.classify.outputs.pr_title }}
+      pr_labels: ${{ steps.classify.outputs.pr_labels }}
+    steps:
+    - name: Find merged PR for this commit and decide mode
+      id: classify
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        REPO: ${{ github.repository }}
+        SHA: ${{ github.sha }}
+        EVENT_NAME: ${{ github.event_name }}
+      run: |
+        if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+          echo "mode=prepare" >> "$GITHUB_OUTPUT"
+          echo "pr_number=" >> "$GITHUB_OUTPUT"
+          echo "pr_title=" >> "$GITHUB_OUTPUT"
+          echo "pr_labels=" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        PR_JSON=$(gh api "repos/$REPO/commits/$SHA/pulls" \
+          -q '[.[] | select(.merged_at != null)] | first // empty')
+        if [ -z "$PR_JSON" ]; then
+          echo "ℹ️  No merged PR associated with $SHA (direct push?) — skipping"
+          echo "mode=skip" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        PR_NUMBER=$(echo "$PR_JSON" | jq -r '.number')
+        PR_TITLE=$(echo "$PR_JSON" | jq -r '.title')
+        PR_AUTHOR=$(echo "$PR_JSON" | jq -r '.user.login')
+        PR_HEAD=$(echo "$PR_JSON" | jq -r '.head.ref')
+        PR_LABELS=$(echo "$PR_JSON" | jq -r '[.labels[].name] | join(",")')
+        echo "Merged PR #$PR_NUMBER by $PR_AUTHOR (head: $PR_HEAD, labels: $PR_LABELS)"
+        {
+          echo "pr_number=$PR_NUMBER"
+          echo "pr_title=$PR_TITLE"
+          echo "pr_labels=$PR_LABELS"
+        } >> "$GITHUB_OUTPUT"
+        case ",$PR_LABELS," in
+          *",release,"*)
+            if [ "$PR_AUTHOR" = "github-actions[bot]" ]; then
+              case "$PR_HEAD" in
+                release/v*) echo "mode=tag" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              esac
+            fi
+            echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0 ;;
+          *",fdroid,"*|*",skip-release,"*)
+            echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0 ;;
+        esac
+        # Fork PRs cannot be labelled by auto-label.yml (read-only token),
+        # so re-check changed files here: non-app changes never open a
+        # release PR, unless a bump: label explicitly asks for one.
+        case ",$PR_LABELS," in
+          *",bump:minor,"*|*",bump:major,"*)
+            echo "mode=prepare" >> "$GITHUB_OUTPUT"; exit 0 ;;
+        esac
+        CHANGED_FILES=$(gh api "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100" \
+          --paginate -q '.[].filename')
+        APP_PATTERN="^(app/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle/|gradlew$|gradlew\.bat$|gradle\.properties$|fastlane/|metadata/|scripts/)"
+        APP_FILES=$(echo "$CHANGED_FILES" | grep -vE "^fastlane/metadata/android/[^/]+/images/" || true)
+        if echo "$APP_FILES" | grep -qE "$APP_PATTERN"; then
+          echo "mode=prepare" >> "$GITHUB_OUTPUT"
+        else
+          echo "ℹ️  No app-affecting files in PR #$PR_NUMBER — skipping"
+          echo "mode=skip" >> "$GITHUB_OUTPUT"
+        fi
+
   # Phase 1: Triggered by any regular (non-release/fdroid) PR merged to main,
   # or manually via workflow_dispatch.
   #
@@ -61,17 +138,13 @@ jobs:
   # Prerequisites:
   #   • Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"
   prepare-release:
-    if: >-
-      (github.event_name == 'workflow_dispatch') ||
-      (github.event.pull_request.merged == true &&
-      !contains(github.event.pull_request.labels.*.name, 'release') &&
-      !contains(github.event.pull_request.labels.*.name, 'fdroid') &&
-      !contains(github.event.pull_request.labels.*.name, 'skip-release'))
+    needs: classify
+    if: needs.classify.outputs.mode == 'prepare'
     name: Prepare Release PR
     runs-on: ubuntu-latest
 
     env:
-      BASE_BRANCH: ${{ github.event_name == 'workflow_dispatch' && (inputs.base_branch || github.event.repository.default_branch) || github.event.pull_request.base.ref || github.event.repository.default_branch }}
+      BASE_BRANCH: ${{ github.event_name == 'workflow_dispatch' && (inputs.base_branch || github.event.repository.default_branch) || github.ref_name }}
 
     permissions:
       contents: write       # push release/v* branch, delete superseded branches
@@ -220,7 +293,7 @@ jobs:
     - name: Extract version and auto-bump if needed
       id: get_version
       env:
-        PR_LABELS: ${{ github.event_name == 'pull_request_target' && join(github.event.pull_request.labels.*.name, ',') || '' }}
+        PR_LABELS: ${{ needs.classify.outputs.pr_labels }}
         DISPATCH_BUMP: ${{ github.event_name == 'workflow_dispatch' && inputs.bump || '' }}
         EXISTING_NUMBER: ${{ steps.detect.outputs.existing_number }}
         EXISTING_VERSION: ${{ steps.detect.outputs.existing_version }}
@@ -383,9 +456,9 @@ jobs:
     - name: Populate [Unreleased] from commits since last release
       env:
         EVENT_NAME: ${{ github.event_name }}
-        PR_TITLE: ${{ github.event.pull_request.title }}
-        PR_NUMBER: ${{ github.event.pull_request.number }}
-        PR_LABELS: ${{ github.event_name == 'pull_request_target' && join(github.event.pull_request.labels.*.name, ',') || '' }}
+        PR_TITLE: ${{ needs.classify.outputs.pr_title }}
+        PR_NUMBER: ${{ needs.classify.outputs.pr_number }}
+        PR_LABELS: ${{ needs.classify.outputs.pr_labels }}
       run: |
         python3 - <<'PYEOF'
         import re, os, subprocess
@@ -461,7 +534,7 @@ jobs:
                 new_sections.setdefault(cat, []).append(commit)
 
         # Fallback: use PR title if git log produced nothing
-        if not new_sections and event_name == 'pull_request_target' and pr_title:
+        if not new_sections and pr_title:
             if any(l in ('bug', 'fix', 'bugfix', 'type: bug') for l in pr_labels):
                 category = 'Fixed'
             elif any(l in ('enhancement', 'feature', 'new feature', 'type: enhancement') for l in pr_labels):
@@ -745,11 +818,8 @@ jobs:
   # Tags are not restricted by branch protection rules, so no bypass is
   # needed here either.
   create-tag:
-    if: >-
-      github.event.pull_request.merged == true &&
-      contains(github.event.pull_request.labels.*.name, 'release') &&
-      github.event.pull_request.user.login == 'github-actions[bot]' &&
-      startsWith(github.event.pull_request.head.ref, 'release/v')
+    needs: classify
+    if: needs.classify.outputs.mode == 'tag'
     name: Create and Push Tag
     runs-on: ubuntu-latest
 
@@ -761,7 +831,7 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v6
       with:
-        ref: ${{ github.event.pull_request.base.ref }}
+        ref: ${{ github.ref_name }}
         fetch-depth: 0
 
     - name: Configure Git
@@ -777,7 +847,12 @@ jobs:
         TAG="v$VERSION"
 
         if git rev-parse "$TAG" >/dev/null 2>&1; then
-          echo "⚠️  Tag $TAG already exists — skipping"
+          # Recovery path: a previous run may have pushed the tag but the
+          # Release Build failed (e.g. Maven Central 429). Re-dispatching
+          # is idempotent — release.yml rebuilds from the tag and updates
+          # the GitHub Release assets.
+          echo "⚠️  Tag $TAG already exists — dispatching Release Build for it"
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" -f tag_name="$TAG"
           exit 0
         fi
 
