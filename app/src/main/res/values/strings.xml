@@ -12,7 +12,6 @@
     
     <!-- Settings -->
     <string name="label_enable_masking">Enable Notification Masking</string>
-    <string name="label_enable_description">Hide sensitive notification content</string>
     <string name="btn_grant_permission">Grant Notification Access</string>
     <string name="btn_grant_post_notification">Grant Post Notification Permission</string>
     <string name="hint_restricted_settings">If you can\'t enable it in the system settings, open this app\'s App info page first, tap the menu (⋮) in the top right, and choose \"Allow restricted settings\".</string>
@@ -99,10 +98,6 @@
     <string name="onboarding_page5_title">Before you continue — please read</string>
     <string name="onboarding_page5_desc">The next step opens Android\'s Notification Access settings. If you enable KyuubiMask there, this app will be able to read all notifications posted on this device, including their content.\n\nKyuubiMask uses this access for one purpose only: to replace notification content with “New notification” so others cannot read it.\n\n• Notification content is processed in memory only and is never stored\n• This app has no internet permission — nothing can be sent anywhere\n• You can turn access off at any time in Android settings\n\nOn the next screen, find \"KyuubiMask\" in the list and turn it on. A confirmation dialog will appear — tap \"Allow\" to finish.</string>
 
-    <!-- Privacy Dialog (shown on first launch) -->
-    <string name="privacy_dialog_title">Welcome to KyuubiMask</string>
-    <string name="privacy_dialog_message">• Notification content is never stored or transmitted. It is processed in memory and immediately discarded.\n• There is no internet permission — it is impossible for data to leave your device.\n• Only settings are saved locally (list of masked apps, ON/OFF state, vibration pattern).\n• Notification access permission is used solely to mask content; the content itself is never saved.\n• KyuubiMask is fully open-source (MIT) — anyone can verify the code.\n• Protect your privacy with peace of mind 🦊</string>
-    <string name="privacy_dialog_button_ok">Got it</string>
 
     <!-- Language Settings -->
     <string name="label_language_settings">Language</string>
@@ -129,10 +124,6 @@
     <string name="tile_label_masking_on">Masking On</string>
     <string name="tile_label_masking_off">Normal Display</string>
 
-    <!-- Main Toggle Screen -->
-    <string name="toggle_status_masking_on">Masking ON\n(Hiding notifications)</string>
-    <string name="toggle_status_masking_off">Normal Display\n(Showing notifications)</string>
-    <string name="toggle_hint">Tap to toggle</string>
 
     <!-- Donation -->
     <string name="donate_label">Support development ♥</string>

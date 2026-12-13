@@ -12,7 +12,6 @@
 
     <!-- Settings -->
     <string name="label_enable_masking">啟用通知遮罩</string>
-    <string name="label_enable_description">隱藏敏感的通知內容</string>
     <string name="btn_grant_permission">授予通知存取權限</string>
     <string name="btn_grant_post_notification">授予發送通知權限</string>
     <string name="hint_restricted_settings">如果在系統設定中無法啟用，請先開啟本應用的應用資訊，點按右上角的選單（⋮），選擇「允許受限設定」。</string>
@@ -99,10 +98,6 @@
     <string name="onboarding_page5_title">繼續之前 — 請務必閱讀</string>
     <string name="onboarding_page5_desc">下一步將開啟 Android 的「通知存取」設定。在那裡啟用九尾面具後，本應用程式將能夠讀取傳送到此裝置的所有通知（包括其內容）。\n\n此存取權只有一個用途：將通知內容替換為「新通知」，防止他人閱讀。\n\n• 通知內容僅在記憶體中處理，絕不會被儲存\n• 本應用程式沒有網路權限 — 無法向任何地方傳送資料\n• 您可以隨時在 Android 設定中關閉此存取權\n\n在下一個畫面的清單中找到「九尾面具」並將其開啟。出現確認對話框時，點擊「允許」即可完成。</string>
 
-    <!-- Privacy Dialog (shown on first launch) -->
-    <string name="privacy_dialog_title">歡迎使用九尾面具</string>
-    <string name="privacy_dialog_message">• 通知內容不會被儲存或傳輸，在記憶體中處理後立即丟棄。\n• 本應用程式無網路權限，資料不可能離開您的裝置。\n• 僅儲存設定（遮罩應用程式清單、開/關狀態、振動模式）。\n• 通知存取權限僅用於遮罩內容，不會記錄任何內容。\n• 九尾面具完全開源（MIT），任何人均可審查程式碼。\n• 安心保護您的隱私 🦊</string>
-    <string name="privacy_dialog_button_ok">我知道了</string>
 
     <!-- Language Settings -->
     <string name="label_language_settings">語言</string>
@@ -129,10 +124,6 @@
     <string name="tile_label_masking_on">遮罩已開啟</string>
     <string name="tile_label_masking_off">正常顯示</string>
 
-    <!-- Main Toggle Screen -->
-    <string name="toggle_status_masking_on">遮罩已開啟\n（正在隱藏通知）</string>
-    <string name="toggle_status_masking_off">正常顯示\n（正在顯示通知）</string>
-    <string name="toggle_hint">點擊切換</string>
 
     <!-- Donation -->
     <string name="donate_label">支持開發 ♥</string>
