@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.4] - 2026-12-13
+
+### Changed
+- chore: 土台世代交代（Gradle 9.9.3 / AGP 9.5.3 / compileSdk 37.1） (#170)
+
 ## [1.9.3] - 2026-12-13
 
 ### Added
@@ -261,7 +266,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time debug log viewer
 - Complete offline operation
 
-[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.3...HEAD
+[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.4...HEAD
+[1.9.4]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.3...v1.9.4
 [1.9.3]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.0...v1.9.1
