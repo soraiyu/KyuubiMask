@@ -1,11 +1,14 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 android {
     namespace = "com.rtneg.kyuubimask"
-    compileSdk = 35
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     val signingKeystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
     val signingStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
@@ -75,7 +78,7 @@ dependencies {
 
     // Testing dependencies
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.jetbrains.kotlin:kotlin-test")
+    testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.2.20")
     testImplementation("org.mockito:mockito-core:5.25.0")
     testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
     testImplementation("androidx.test:core:1.5.0")
