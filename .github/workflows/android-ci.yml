@@ -94,7 +94,8 @@ jobs:
     - name: Verify APK signing certificate
       run: |
         if [ -f ~/.android/debug.keystore ]; then
-          apksigner verify --print-certs -v \
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs -v \
             app/build/outputs/apk/debug/app-debug.apk \
             | grep -E "SHA-256|Signer"
         else
