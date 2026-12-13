@@ -4,7 +4,11 @@ plugins {
 
 android {
     namespace = "com.rtneg.kyuubimask"
-    compileSdk = 35
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     val signingKeystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
     val signingStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")

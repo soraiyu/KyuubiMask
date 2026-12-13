@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settings help card: "How to use" reopens onboarding for review, notification-history tip moved there from onboarding (now 4 pages), and Quick Settings tile guidance with an Android 13+ add-tile request
 - App icons in the app-selection list, plus loading and empty states
 ### Changed
+- Build toolchain migrated: Gradle 9.9.3, AGP 9.5.3 (built-in Kotlin), compileSdk 37.1 (targetSdk unchanged)
 - App-selection hint now names the built-in preset apps that are managed from Settings
 ### Fixed
 - App-selection row order no longer jumps while toggling checkboxes
