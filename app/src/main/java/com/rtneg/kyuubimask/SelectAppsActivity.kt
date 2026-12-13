@@ -83,6 +83,14 @@ class SelectAppsActivity : AppCompatActivity() {
 
         prefsRepository = (applicationContext as KyuubiMaskApp).prefsRepository
 
+        // Name the preset apps explicitly so their absence from this list
+        // does not look like a bug; the list is generated from PresetApps so
+        // it stays correct when presets are added.
+        findViewById<TextView>(R.id.textViewSelectAppsHint).text = getString(
+            R.string.label_select_apps_hint,
+            PresetApps.all.joinToString(", ") { getString(it.labelRes) },
+        )
+
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerViewApps)
         recyclerView.layoutManager = LinearLayoutManager(this)
 

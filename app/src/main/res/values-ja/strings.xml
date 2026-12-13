@@ -30,7 +30,7 @@
 
     <!-- Select Apps screen -->
     <string name="label_select_apps_title">マスク対象アプリを選択</string>
-    <string name="label_select_apps_hint">マスクしたいその他のアプリにチェックを入れてください。ビルトインプリセットのアプリは設定画面で管理します。</string>
+    <string name="label_select_apps_hint">マスクしたいその他のアプリにチェックを入れてください。ビルトインプリセット（%1$s）はここには表示されません。設定画面のスイッチで管理してください。</string>
     <string name="label_work_profile">仕事用</string>
     <string name="chip_work_only">仕事用のみ</string>
     <string name="search_apps_hint">アプリを検索</string>
