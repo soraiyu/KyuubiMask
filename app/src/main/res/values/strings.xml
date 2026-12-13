@@ -133,7 +133,7 @@
     <string name="label_help">Help</string>
     <string name="btn_how_to_use">How to use</string>
     <string name="help_notification_history_title">Want to review a notification later?</string>
-    <string name="help_notification_history_desc">Use Android's notification history (Settings → Notifications → Notification history).</string>
+    <string name="help_notification_history_desc">Use Android\'s notification history (Settings → Notifications → Notification history).</string>
     <string name="label_qs_tile">Quick Settings tile</string>
     <string name="desc_qs_tile">Add the KyuubiMask tile to Quick Settings to switch masking on or off with one tap from the notification shade.</string>
     <string name="btn_add_qs_tile">Add tile</string>
