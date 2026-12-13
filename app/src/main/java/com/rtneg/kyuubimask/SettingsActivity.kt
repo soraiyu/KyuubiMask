@@ -465,10 +465,18 @@ class SettingsActivity : AppCompatActivity() {
                                  hasPostNotificationPermission && 
                                  isEnabled
         
+        // "Permission required" is a call to action, so it gets the warning
+        // color; a deliberate OFF is neutral, not an error.
+        val needsPermission = !hasNotificationListenerPermission ||
+            (!hasPostNotificationPermission &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
         binding.tvStatus.setTextColor(
             getColor(
-                if (isFullyOperational) R.color.status_active
-                else R.color.status_inactive
+                when {
+                    needsPermission -> R.color.status_warning
+                    isFullyOperational -> R.color.status_active
+                    else -> R.color.status_inactive
+                }
             )
         )
 
