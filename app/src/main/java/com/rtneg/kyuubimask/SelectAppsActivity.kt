@@ -8,6 +8,7 @@ package com.rtneg.kyuubimask
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.os.Process
 import android.os.UserManager
@@ -17,6 +18,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -66,6 +68,8 @@ class SelectAppsActivity : AppCompatActivity() {
         val isSelected: Boolean,
         /** True when this app belongs to a managed/work profile (i.e. not the calling user's profile). */
         val isWorkProfile: Boolean,
+        /** Launcher icon, loaded off the main thread; null if unavailable. */
+        val icon: Drawable?,
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -164,6 +168,12 @@ class SelectAppsActivity : AppCompatActivity() {
                         .filter { (pkg, _) -> pkg != packageName && pkg !in builtInPackages }
                         .forEach { (pkg, activities) ->
                             val label = activities.firstOrNull()?.label?.toString() ?: pkg
+                            val icon = try {
+                                activities.firstOrNull()
+                                    ?.getIcon(resources.displayMetrics.densityDpi)
+                            } catch (_: Exception) {
+                                null
+                            }
                             val storageKey = PreferencesRepository.profileAppKey(pkg, userId)
                             items.add(
                                 AppItem(
@@ -173,6 +183,7 @@ class SelectAppsActivity : AppCompatActivity() {
                                     storageKey = storageKey,
                                     isSelected = prefsRepository.isUserSelectedApp(pkg, userId),
                                     isWorkProfile = isWorkProfile,
+                                    icon = icon,
                                 )
                             )
                         }
@@ -200,6 +211,11 @@ class SelectAppsActivity : AppCompatActivity() {
                     } catch (e: PackageManager.NameNotFoundException) {
                         pkg
                     }
+                    val icon = try {
+                        packageManager.getApplicationIcon(pkg)
+                    } catch (_: PackageManager.NameNotFoundException) {
+                        null
+                    }
                     val storageKey = PreferencesRepository.profileAppKey(pkg, 0)
                     items.add(
                         AppItem(
@@ -209,6 +225,7 @@ class SelectAppsActivity : AppCompatActivity() {
                             storageKey = storageKey,
                             isSelected = prefsRepository.isUserSelectedApp(pkg, 0),
                             isWorkProfile = false,
+                            icon = icon,
                         )
                     )
                 }
@@ -301,6 +318,7 @@ class SelectAppsActivity : AppCompatActivity() {
         }
 
         class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+            val ivIcon: ImageView = view.findViewById(R.id.ivAppIcon)
             val tvLabel: TextView = view.findViewById(R.id.tvAppLabel)
             val tvPackage: TextView = view.findViewById(R.id.tvAppPackage)
             val checkBox: CheckBox = view.findViewById(R.id.checkBoxApp)
@@ -344,6 +362,8 @@ class SelectAppsActivity : AppCompatActivity() {
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val item = getItem(position)
+            holder.ivIcon.setImageDrawable(item.icon)
+            holder.ivIcon.contentDescription = null
             holder.tvLabel.text = item.label
             // For work-profile apps, append the profile badge to the package name line so the
             // user can clearly distinguish them from the same app in their personal profile.
