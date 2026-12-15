@@ -1,0 +1,4 @@
+• feat(i18n): 韓国語（ko）UIローカライズ追加 (#175)
+• docs(fastlane): per-language screenshots and zh-CN/zh-TW listing
+• docs: split README per language and expand Chinese README
+• docs: add Simplified Chinese README and signing certificate fingerprint

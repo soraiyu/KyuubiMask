@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.5] - 2026-12-15
+
+### Added
+- feat(i18n): 韓国語（ko）UIローカライズ追加 (#175)
+### Changed
+- docs(fastlane): per-language screenshots and zh-CN/zh-TW listing
+- docs: split README per language and expand Chinese README
+- docs: add Simplified Chinese README and signing certificate fingerprint
+
 ## [1.9.4] - 2026-12-13
 
 ### Changed
@@ -266,7 +275,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time debug log viewer
 - Complete offline operation
 
-[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.4...HEAD
+[Unreleased]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.5...HEAD
+[1.9.5]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.4...v1.9.5
 [1.9.4]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.3...v1.9.4
 [1.9.3]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/soraiyu/KyuubiMask/compare/v1.9.1...v1.9.2
