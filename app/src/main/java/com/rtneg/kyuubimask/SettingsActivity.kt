@@ -74,6 +74,7 @@ class SettingsActivity : AppCompatActivity() {
             "ja" to R.string.language_japanese,
             "zh-Hans" to R.string.language_chinese_simplified,
             "zh-Hant" to R.string.language_chinese_traditional,
+            "ko" to R.string.language_korean,
         )
 
         /** AppCompatDelegate MODE_NIGHT_* value paired with its display string resource. */

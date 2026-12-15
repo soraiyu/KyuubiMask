@@ -108,6 +108,7 @@
     <string name="language_japanese">日本語</string>
     <string name="language_chinese_simplified">中文（简体）</string>
     <string name="language_chinese_traditional">中文（繁體）</string>
+    <string name="language_korean">한국어</string>
     <string name="language_dialog_title">选择语言</string>
     <string name="label_theme_settings">主题</string>
     <string name="label_theme_settings_description">选择应用外观</string>
