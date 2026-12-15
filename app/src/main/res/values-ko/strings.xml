@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KyuubiMask</string>
+    <string name="app_subtitle">구미호 마스크 • 프라이버시 최우선</string>
+
+    <!-- Status -->
+    <string name="label_status">서비스 상태</string>
+    <string name="status_active">알림 가리기 켜짐</string>
+    <string name="status_disabled">일반 표시 (가리기 꺼짐)</string>
+    <string name="status_permission_required">⚠️ 권한이 필요합니다</string>
+    <string name="status_checking">확인 중…</string>
+
+    <!-- Settings -->
+    <string name="label_enable_masking">알림 가리기 사용</string>
+    <string name="btn_grant_permission">알림 접근 권한 허용</string>
+    <string name="btn_grant_post_notification">알림 표시 권한 허용</string>
+    <string name="hint_restricted_settings">시스템 설정에서 켤 수 없는 경우, 먼저 이 앱의 앱 정보 페이지를 열고 오른쪽 위 메뉴(⋮)에서 \"제한된 설정 허용\"을 선택하세요.</string>
+    <string name="label_apps_to_mask">가릴 앱</string>
+    <string name="label_app_slack">Slack</string>
+    <string name="label_app_discord">Discord</string>
+    <string name="label_app_whatsapp">WhatsApp</string>
+    <string name="label_app_line">LINE</string>
+    <string name="label_app_telegram">Telegram</string>
+    <string name="label_app_messenger">Messenger</string>
+    <string name="label_app_kakaotalk">KakaoTalk</string>
+    <string name="label_app_signal">Signal</string>
+    <string name="label_app_wechat">WeChat</string>
+    <string name="btn_add_custom_apps">사용자 지정 앱 추가…</string>
+
+    <!-- Select Apps screen -->
+    <string name="label_select_apps_title">가릴 앱 선택</string>
+    <string name="label_select_apps_hint">알림을 가리고 싶은 다른 앱을 선택하세요. 기본 제공 프리셋 앱(%1$s)은 여기에 표시되지 않습니다. 설정 화면의 스위치로 관리하세요.</string>
+    <string name="label_work_profile">업무용</string>
+    <string name="chip_work_only">업무용만</string>
+    <string name="search_apps_hint">앱 검색</string>
+    <string name="label_loading_apps">앱을 불러오는 중…</string>
+    <string name="label_no_apps_available">선택할 수 있는 앱이 없습니다.</string>
+    <string name="label_no_apps_found">검색 결과와 일치하는 앱이 없습니다.</string>
+
+    <!-- Notification Settings -->
+    <string name="label_notification_settings">알림 설정</string>
+    <string name="label_notification_sound">소리 재생</string>
+    <string name="label_notification_sound_description">알림을 받을 때 소리를 재생합니다</string>
+    <string name="label_notification_vibrate">진동</string>
+    <string name="label_notification_vibrate_description">알림을 받을 때 진동합니다</string>
+    <string name="label_vibe_pattern">진동 패턴</string>
+    <string name="label_vibe_pattern_short">짧게 (200ms)</string>
+    <string name="label_vibe_pattern_double">두 번</string>
+    <string name="label_vibe_pattern_heart">심장 박동처럼</string>
+    <string name="label_vibe_pattern_long">길게</string>
+    <string name="btn_vibe_test">테스트</string>
+    <string name="toast_vibe_tested">패턴을 테스트했습니다</string>
+    <string name="toast_vibe_unavailable">이 기기에는 진동 모터가 없습니다</string>
+
+    <!-- Masked notification -->
+    <string name="masked_text">새 알림</string>
+
+    <!-- Test notification -->
+    <string name="btn_test_notification">테스트 알림 보내기</string>
+    <string name="toast_test_notification_posted">테스트 알림을 보냈습니다. 알림 창을 내려 가려진 알림이 어떻게 보이는지 확인하세요.</string>
+
+    <!-- Foreground Service -->
+    <string name="service_channel_name">KyuubiMask 서비스</string>
+    <string name="service_channel_description">알림 가리기 서비스를 계속 실행합니다</string>
+    <string name="service_running_title">KyuubiMask 실행 중</string>
+    <string name="service_running_text">알림 프라이버시를 보호하고 있습니다</string>
+    <string name="service_paused_title">KyuubiMask 일시 중지됨</string>
+    <string name="service_paused_text">가리기가 꺼져 있습니다</string>
+
+    <!-- Privacy -->
+    <string name="privacy_notice">알림 내용은 절대 저장하거나 전송하지 않습니다. 서비스 상태나 진동 같은 설정만 기기에 저장됩니다.</string>
+
+    <!-- Permissions -->
+    <string name="post_notification_permission_required">알림 권한이 필요합니다. 없으면 가려진 알림을 표시할 수 없습니다</string>
+    <string name="post_notification_permission_granted">✅ 알림 권한이 허용되었습니다</string>
+
+    <!-- Debug -->
+    <string name="label_debug_log">디버그 로그</string>
+    <string name="btn_clear">지우기</string>
+    <string name="debug_waiting">알림을 기다리는 중…</string>
+
+    <!-- Errors -->
+    <string name="error_open_settings">설정을 열 수 없습니다</string>
+    <string name="error_open_link">링크를 열 수 없습니다</string>
+    <string name="error_post_notification_denied">알림 표시 권한이 허용되지 않았습니다</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">건너뛰기</string>
+    <string name="onboarding_next">다음</string>
+    <string name="onboarding_start">설정 열기</string>
+    <string name="not_now">나중에</string>
+    <string name="onboarding_page1_title">환영합니다!</string>
+    <string name="onboarding_page1_desc">KyuubiMask에 오신 것을 환영합니다! 알림 내용을 가려 프라이버시를 지키세요.</string>
+    <string name="onboarding_page2_title">어떻게 작동하나요?</string>
+    <string name="onboarding_page2_desc">알림 내용을 \"새 알림\"으로 바꿉니다. 탭하면 내용을 보여주지 않고 원래 앱이 열립니다.</string>
+    <string name="onboarding_page3_title">프라이버시 최우선</string>
+    <string name="onboarding_page3_desc">알림 내용은 절대 저장하거나 표시하지 않습니다. 실제로 다른 사람이 메시지를 읽을 위험을 크게 줄여 줍니다.</string>
+    <string name="onboarding_page5_title">계속하기 전에 — 꼭 읽어 주세요</string>
+    <string name="onboarding_page5_desc">다음 단계에서는 Android의 알림 접근 설정을 엽니다. 거기서 KyuubiMask를 켜면 이 앱은 이 기기에 표시되는 모든 알림(내용 포함)을 읽을 수 있게 됩니다.\n\nKyuubiMask는 이 접근 권한을 한 가지 목적으로만 사용합니다. 알림 내용을 \"새 알림\"으로 바꿔 다른 사람이 읽지 못하게 하는 것입니다.\n\n• 알림 내용은 메모리에서만 처리되며 절대 저장되지 않습니다\n• 이 앱에는 인터넷 권한이 없습니다. 어디로도 전송할 수 없습니다\n• 접근 권한은 Android 설정에서 언제든지 끌 수 있습니다\n\n다음 화면의 목록에서 \"KyuubiMask\"를 찾아 켜세요. 확인 대화상자가 나타나면 \"허용\"을 탭하면 완료됩니다.</string>
+
+    <!-- Language Settings -->
+    <string name="label_language_settings">언어</string>
+    <string name="label_language_settings_description">앱 표시 언어를 변경합니다</string>
+    <string name="btn_language_change">변경</string>
+    <string name="language_system_default">시스템 기본값</string>
+    <string name="language_english">English</string>
+    <string name="language_japanese">日本語</string>
+    <string name="language_chinese_simplified">中文（简体）</string>
+    <string name="language_chinese_traditional">中文（繁體）</string>
+    <string name="language_korean">한국어</string>
+    <string name="language_dialog_title">언어 선택</string>
+    <string name="label_theme_settings">테마</string>
+    <string name="label_theme_settings_description">앱 모양을 선택합니다</string>
+    <string name="btn_theme_change">변경</string>
+    <string name="theme_system_default">시스템 기본값</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="theme_dialog_title">테마 선택</string>
+
+    <!-- Version -->
+    <string name="label_version">버전 %s</string>
+
+    <!-- Quick Settings Tile -->
+    <string name="tile_label_masking_on">가리기 켜짐</string>
+    <string name="tile_label_masking_off">일반 표시</string>
+
+    <!-- Donation -->
+    <string name="donate_label">개발 지원하기 ♥</string>
+
+    <!-- Help -->
+    <string name="onboarding_close">닫기</string>
+    <string name="label_help">도움말</string>
+    <string name="btn_how_to_use">사용 방법</string>
+    <string name="help_notification_history_title">나중에 알림을 다시 보고 싶다면?</string>
+    <string name="help_notification_history_desc">Android의 알림 기록을 사용하세요(설정 → 알림 → 알림 기록).</string>
+    <string name="label_qs_tile">빠른 설정 타일</string>
+    <string name="desc_qs_tile">빠른 설정에 KyuubiMask 타일을 추가하면 알림 창에서 한 번의 탭으로 가리기를 켜고 끌 수 있습니다.</string>
+    <string name="btn_add_qs_tile">타일 추가</string>
+    <string name="toast_qs_tile_already_added">타일이 이미 빠른 설정에 있습니다.</string>
+    <string name="toast_qs_tile_added">타일을 빠른 설정에 추가했습니다.</string>
+    <string name="toast_qs_tile_not_added">타일이 추가되지 않았습니다.</string>
+
+    <!-- About -->
+    <string name="about_title">정보</string>
+    <string name="about_description">가까운 시선으로부터 알림 내용을 가립니다.</string>
+    <string name="about_license">라이선스</string>
+    <string name="about_source_code">소스 코드</string>
+    <string name="about_privacy_policy">개인정보 처리방침</string>
+    <string name="about_foxappmemo_desc">자매 앱: 설치된 앱에 대한 인상과 평가를 기록합니다</string>
+    <string name="about_back">뒤로</string>
+</resources>
