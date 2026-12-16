@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![F-Droid](https://img.shields.io/f-droid/v/com.rtneg.kyuubimask.svg)](https://f-droid.org/packages/com.rtneg.kyuubimask/)
 
-[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md)
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md)
 
 ---
 
@@ -98,6 +98,7 @@ apksigner verify --print-certs app-release.apk
 - 💬 [在 GitHub Issues 提问](https://github.com/soraiyu/KyuubiMask/issues)
 - 🤝 [贡献指南](CONTRIBUTING.md)（英文）
 - 🌐 官方网站：https://kyuubimask.rtneg.com
+- 🌐 欢迎指出翻译问题——如果应用或文档中的措辞在您的语言里显得不自然，请通过 issue 告诉我们
 
 ## 许可证
 
