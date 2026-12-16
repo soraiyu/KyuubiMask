@@ -185,6 +185,7 @@ APKは `app/build/outputs/apk/debug/app-debug.apk` に生成されます。
 - 💬 [GitHubのIssueで質問する](https://github.com/soraiyu/KyuubiMask/issues)
 - 🤝 [コントリビューションガイドを見る](CONTRIBUTING.md)
 - 💡 アイデアの共有や意見交換も大歓迎です
+- 🌐 翻訳の指摘も歓迎です — アプリやドキュメントの表現で不自然なところがあれば、issueで教えてください
 
 どんな相談でも歓迎します。コミュニティでサポートいたします。
 

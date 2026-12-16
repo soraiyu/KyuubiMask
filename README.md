@@ -185,6 +185,7 @@ Feel free to reach out with questions, suggestions, or ideas!
 - 💬 [Ask questions on GitHub Issues](https://github.com/soraiyu/KyuubiMask/issues)
 - 🤝 [See Contribution Guidelines](CONTRIBUTING.md)
 - 💡 Ideas and discussions are always welcome
+- 🌐 Translation feedback is welcome — if any wording in the app or these docs sounds unnatural in your language, please let us know via an issue.
 
 All questions are welcome. The community is here to support you.
 
