@@ -77,7 +77,7 @@ KyuubiMaskは、ユーザーのプライバシーを最優先に設計されて�
 ### 開発支援リンク
 
 - 設定画面の「Support development ♥」リンクをタップすると、外部ブラウザでGitHub Sponsorsのページを開きます
-- 寄付先として、他にLiberapay、Buy Me a Coffeeも用意しています
+- 寄付先として、他にBuy Me a Coffeeも用意しています
 - アプリ自体にインターネット接続権限はなく、リンク先ページの読み込みはブラウザが行います。アプリがデータを送信することはありません
 
 ### オープンソース
@@ -174,7 +174,7 @@ KyuubiMask is designed with user privacy as the top priority.
 ### Support Development Link
 
 - Tapping the "Support development ♥" link in Settings opens the GitHub Sponsors page in an external browser
-- Donations are also available via Liberapay and Buy Me a Coffee
+- Donations are also available via Buy Me a Coffee
 - The app itself has no internet permission; the linked page is loaded by your browser. The app sends no data
 
 ### Open Source
