@@ -189,6 +189,17 @@ Feel free to reach out with questions, suggestions, or ideas!
 
 All questions are welcome. The community is here to support you.
 
+## Also available for Linux and Windows
+
+- [KyuubiMask for Linux](https://github.com/soraiyu/kyuubimask-linux) —
+  mask notification popups while screen sharing (dunst / mako).
+- [KyuubiMask for Windows](https://github.com/soraiyu/kyuubimask-windows) —
+  the same idea for Windows meetings and streams.
+  Microsoft Store release in preparation.
+
+The Android app focuses on everyday shoulder-surfing; the PC versions
+focus on not leaking notification content while sharing your screen.
+
 ### License
 
 This project is licensed under the [MIT License](LICENSE).
