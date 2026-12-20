@@ -189,6 +189,16 @@ APKは `app/build/outputs/apk/debug/app-debug.apk` に生成されます。
 
 どんな相談でも歓迎します。コミュニティでサポートいたします。
 
+## Linux 版・Windows 版もあります
+
+- [KyuubiMask for Linux](https://github.com/soraiyu/kyuubimask-linux) —
+  画面共有時の通知ポップアップをマスクします（dunst / mako 対応）。
+- [KyuubiMask for Windows](https://github.com/soraiyu/kyuubimask-windows) —
+  同じ考え方の Windows 版。Microsoft Store での公開を準備中です。
+
+Android 版は日常の覗き見防止が主軸で、PC 版は画面共有で通知の中身を
+漏らさないことが主軸です。
+
 ### ライセンス
 
 このプロジェクトは [MIT License](LICENSE) の下でライセンスされています。
